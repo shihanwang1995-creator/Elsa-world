@@ -115,6 +115,7 @@
     font-size: 0.72rem; padding: 5px 14px; letter-spacing: 0.1em;
   }
 
+
   /* SECTIONS */
   .page-section { padding: 80px 60px; }
   .page-section:nth-child(even) { background: #0d0d0d; }
@@ -158,31 +159,18 @@
   }
   .script-card::before {
     content: ''; position: absolute; top: 0; left: 0;
-    width: 3px; height: 100%;
+    width: 3px; height: 100%; background: var(--gold);
   }
   .script-card::after {
     content: ''; position: absolute; inset: 0;
     opacity: 0; transition: opacity 0.4s; pointer-events: none;
   }
-  .script-card.beginner::before { background: #4caf7d; }
-  .script-card.intermediate::before { background: #c9a84c; }
-  .script-card.advanced::before { background: #c94c4c; }
-  .script-card.beginner::after { background: radial-gradient(ellipse 80% 60% at 0% 50%, rgba(76,175,125,0.1) 0%, transparent 70%); }
-  .script-card.intermediate::after { background: radial-gradient(ellipse 80% 60% at 0% 50%, rgba(201,168,76,0.1) 0%, transparent 70%); }
-  .script-card.advanced::after { background: radial-gradient(ellipse 80% 60% at 0% 50%, rgba(201,76,76,0.1) 0%, transparent 70%); }
   .script-card:hover { background: rgba(255,255,255,0.03); transform: translateY(-3px); }
-  .script-card.beginner:hover { border-color: rgba(76,175,125,0.4); }
-  .script-card.intermediate:hover { border-color: rgba(201,168,76,0.4); }
-  .script-card.advanced:hover { border-color: rgba(201,76,76,0.4); }
   .script-card:hover::after { opacity: 1; }
   .script-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; font-style: italic; margin-bottom: 3px; }
   .script-name-zh { font-family: 'Noto Serif SC', serif; font-size: 0.82rem; color: rgba(245,240,232,0.5); margin-bottom: 12px; }
   .script-desc { font-size: 0.8rem; color: rgba(245,240,232,0.48); line-height: 1.8; margin-bottom: 14px; }
   .script-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .diff-badge { font-size: 0.72rem; padding: 3px 10px; letter-spacing: 0.06em; border: 1px solid; }
-  .diff-badge.beginner { color: #4caf7d; border-color: rgba(76,175,125,0.3); }
-  .diff-badge.intermediate { color: #c9a84c; border-color: rgba(201,168,76,0.3); }
-  .diff-badge.advanced { color: #c94c4c; border-color: rgba(201,76,76,0.3); }
   .script-players { font-size: 0.7rem; color: rgba(245,240,232,0.35); }
 
   /* RULES */
@@ -346,13 +334,8 @@
     <div class="hero-icon">🔔</div>
     <h1 class="hero-title zh" data-zh>血染钟楼</h1>
     <h1 class="hero-title en" data-en>Blood on the Clocktower</h1>
-    <p class="hero-sub" data-zh>专业说书人带场 · 5～20人 · 最具深度的社交推理体验</p>
-    <p class="hero-sub" data-en>Professional Storyteller · 5–20 Players · The deepest social deduction experience</p>
-    <div class="hero-tags">
-      <span class="hero-tag" data-zh>⭐ 新手友好</span><span class="hero-tag" data-en>⭐ Beginner Friendly</span>
-      <span class="hero-tag" data-zh>⭐⭐⭐ 烧脑挑战</span><span class="hero-tag" data-en>⭐⭐⭐ Expert Challenge</span>
-      <span class="hero-tag" data-zh>三大模式</span><span class="hero-tag" data-en>3 Modes</span>
-    </div>
+    <p class="hero-sub" data-zh>专业说书人带场 · 2～20人 · 最具深度的社交推理体验</p>
+    <p class="hero-sub" data-en>Professional Storyteller · 2–20 Players · The deepest social deduction experience</p>
   </div>
 </section>
 
@@ -457,196 +440,180 @@
   </div>
   <div class="scripts-grid">
 
-    <div class="script-card beginner" onclick="window.location='script-anliuyongdong.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-anliuyongdong.html'" style="cursor:pointer">
       <div class="script-name" data-zh>暗流涌动（又名：灾祸滋生）</div>
       <div class="script-name" data-en>Trouble Brewing</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>官方入门剧本，角色直观易懂，信息清晰明确。是第一次体验血染钟楼的最佳选择，说书人会全程引导。</p>
       <p class="script-desc" data-en>The official starter script with clear, straightforward roles and reliable information. The perfect introduction — your Storyteller will guide you every step of the way.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
 
-    <div class="script-card intermediate" onclick="window.location='script-baiyuechusheng.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-baiyuechusheng.html'" style="cursor:pointer">
       <div class="script-name" data-zh>黯月初升（又名：血月升起）</div>
       <div class="script-name" data-en>Bad Moon Rising</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>节奏更快，死亡更频繁。强调团队合作与信息博弈，善良阵营需紧密协作才能找出隐藏的威胁。</p>
       <p class="script-desc" data-en>Faster pace, more deaths. Teamwork and information-sharing are critical as the Good team must cooperate closely to root out the hidden threat.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
 
-    <div class="script-card intermediate" onclick="window.location='script-mengyuanchunxiao.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-mengyuanchunxiao.html'" style="cursor:pointer">
       <div class="script-name" data-zh>梦殒春宵（又名：教派&紫罗兰）</div>
       <div class="script-name" data-en>Sects &amp; Violets</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>信息量极大，角色互动错综复杂。每一条线索都可能是陷阱，每一个盟友都可能是威胁。</p>
       <p class="script-desc" data-en>Information-dense with intricate role interactions. Every clue could be a trap; every ally could be a threat. Expect deep analysis and heated debate.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-yebankuanghuan.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-yebankuanghuan.html'" style="cursor:pointer">
       <div class="script-name" data-zh>夜半狂欢</div>
       <div class="script-name" data-en>The Midnight Oasis</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为无神论者与哈迪寂亚。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Atheist and Al-Hadikhia, it delivers rich role interactions and intense information play — entertaining and strategic in equal measure.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-xuweijiamian.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-xuweijiamian.html'" style="cursor:pointer">
       <div class="script-name" data-zh>虚伪假面</div>
       <div class="script-name" data-en>Anonymous Dishonesty</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为农夫、报丧女妖、奥赫。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Farmer, Banshee, and Ojo.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-chizhibi.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-chizhibi.html'" style="cursor:pointer">
       <div class="script-name" data-zh>嗤之以鼻</div>
       <div class="script-name" data-en>Contempt</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为赏金猎人、维齐尔。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Bounty Hunter and Vizier.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card advanced" onclick="window.location='script-qianchengxinyang.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-qianchengxinyang.html'" style="cursor:pointer">
       <div class="script-name" data-zh>虔诚信仰</div>
       <div class="script-name" data-en>Devout Theists</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为精神病患者、军团。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Lunatic and Legion.</p>
       <div class="script-meta">
-        <span class="diff-badge advanced">⭐⭐⭐ <span data-zh>高难</span><span data-en>Advanced</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card advanced" onclick="window.location='script-chouhainiuxing.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-chouhainiuxing.html'" style="cursor:pointer">
       <div class="script-name" data-zh>仇海溺行</div>
       <div class="script-name" data-en>Harold Holt's Revenge</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为利维坦。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Leviathan.</p>
       <div class="script-meta">
-        <span class="diff-badge advanced">⭐⭐⭐ <span data-zh>高难</span><span data-en>Advanced</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-diankuangzhijue.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-diankuangzhijue.html'" style="cursor:pointer">
       <div class="script-name" data-zh>癫狂直觉</div>
       <div class="script-name" data-en>Insanity &amp; Intuition</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为女祭司、鹰身女妖。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the High Priestess and Harpy.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-yiqiyongshi.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-yiqiyongshi.html'" style="cursor:pointer">
       <div class="script-name" data-zh>意气用事</div>
       <div class="script-name" data-en>Irrational Behavior</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为隐士、巫师、亡魂。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Hermit, Witch, and Wraith.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-linghoulaixue.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-linghoulaixue.html'" style="cursor:pointer">
       <div class="script-name" data-zh>灵猴拜学</div>
       <div class="script-name" data-en>Monkey Do Math</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为炼金术士、半兽人、街头风琴手。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Alchemist, Ogre, and Organ Grinder.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-yiwairexuan.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-yiwairexuan.html'" style="cursor:pointer">
       <div class="script-name" data-zh>意外人选</div>
       <div class="script-name" data-en>The Ones You Least Expect</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为召唤师、牙噶巴卜。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Summoner and Yaggababble.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card beginner" onclick="window.location='script-yanjianyjgai.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-yanjianyjgai.html'" style="cursor:pointer">
       <div class="script-name" data-zh>言简意赅</div>
       <div class="script-name" data-en>Punchy</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为公主。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Princess.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card beginner" onclick="window.location='script-shuzhansuijue.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-shuzhansuijue.html'" style="cursor:pointer">
       <div class="script-name" data-zh>数战速决</div>
       <div class="script-name" data-en>Quick Maths</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为暴乱。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Riot.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-yixingchou.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-yixingchou.html'" style="cursor:pointer">
       <div class="script-name" data-zh>异星复仇</div>
       <div class="script-name" data-en>Revenge of the Martian Vampires</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为将军、异端分子。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the General and Heretic.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
     </div>
-    <div class="script-card advanced" onclick="window.location='script-hefangjiazhong.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-hefangjiazhong.html'" style="cursor:pointer">
       <div class="script-name" data-zh>何方教众</div>
       <div class="script-name" data-en>Whose Cult Is It Anyway?</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>包含官方"旋转木马"角色包的13个快速上手剧本之一，主题角色为异教领袖、小怪宝、堤丰之首、暴风捕手。</p>
       <p class="script-desc" data-en>One of 13 quick-start scripts featuring the official "Carousel" role pack. Built around the Cult Leader, Pukka, Typhon, and Stormcatcher.</p>
       <div class="script-meta">
-        <span class="diff-badge advanced">⭐⭐⭐ <span data-zh>高难</span><span data-en>Advanced</span></span>
         <span class="script-players" data-zh>7～15人</span>
         <span class="script-players" data-en>7–15 players</span>
       </div>
@@ -676,107 +643,99 @@
   </div>
   <div class="scripts-grid">
 
-    <div class="script-card beginner" onclick="window.location='script-anliuyongdong.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-anliuyongdong.html'" style="cursor:pointer">
       <div class="script-name" data-zh>暗流涌动（又名：灾祸滋生）</div>
       <div class="script-name" data-en>Trouble Brewing</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>以汀西维尔模式进行的入门剧本。恶魔与爪牙信息封闭，无伪装角色可用，博弈更加纯粹直接。</p>
       <p class="script-desc" data-en>The starter script played in Teensyville mode. With no bluff roles and closed Evil-team information, the game is a purer test of deduction.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
 
-    <div class="script-card beginner" onclick="window.location='script-wuyelianche.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-wuyelianche.html'" style="cursor:pointer">
       <div class="script-name" data-zh>午夜列车</div>
       <div class="script-name" data-en>Late Night Drive By</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>双方在试探与博弈中进行一场短平快的欢乐模式。</p>
       <p class="script-desc" data-en>A quick, fun game of probing and bluffing — fast-paced and full of laughs.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-shengriwan.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-shengriwan.html'" style="cursor:pointer">
       <div class="script-name" data-zh>生日晚宴</div>
       <div class="script-name" data-en>Birthday Dinner</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>2025《Beardy Does频道》汀西维尔剧本大赛亚军剧本。</p>
       <p class="script-desc" data-en>Runner-up of the 2025 Beardy Does Teensyville Script Competition.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
-    <div class="script-card beginner" onclick="window.location='script-wushangyule.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-wushangyule.html'" style="cursor:pointer">
       <div class="script-name" data-zh>无上愉悦</div>
       <div class="script-name" data-en>No Greater Joy</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>官方首个成型作品，以简单角色巧妙传达游戏核心理念。适合对血染钟楼完全陌生的新人玩家与老手同桌游戏。</p>
       <p class="script-desc" data-en>The first official finished script — simple roles, clever design, and a perfect introduction to the core ideas of the game. Ideal for complete newcomers playing alongside veterans.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-qieqiesiy.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-qieqiesiy.html'" style="cursor:pointer">
       <div class="script-name" data-zh>窃窃私语</div>
       <div class="script-name" data-en>Laissez Un Faire</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>剧本因为加入了许多实验性角色，对于说书人和玩家都是一个较大的挑战，推荐给擅长逻辑、积极探索游戏性的玩家。</p>
       <p class="script-desc" data-en>Packed with experimental roles, this script challenges both the Storyteller and players alike. Recommended for logical thinkers who love exploring the game's mechanics.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
-    <div class="script-card advanced" onclick="window.location='script-youlinghui.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-youlinghui.html'" style="cursor:pointer">
       <div class="script-name" data-zh>幽灵茶会</div>
       <div class="script-name" data-en>Spooky Tea 2: Very Spooky</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>剧本加入了红唇女郎与侍女，打造了更有趣的逻辑线。</p>
       <p class="script-desc" data-en>Introduces the Scarlet Woman and Chambermaid, weaving a more intricate and compelling logical thread.</p>
       <div class="script-meta">
-        <span class="diff-badge advanced">⭐⭐⭐ <span data-zh>高难</span><span data-en>Advanced</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
-    <div class="script-card intermediate" onclick="window.location='script-huocongkouchu.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-huocongkouchu.html'" style="cursor:pointer">
       <div class="script-name" data-zh>祸从口出</div>
       <div class="script-name" data-en>Chatastrophe</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>2025《Beardy Does频道》汀西维尔剧本大赛冠军剧本。</p>
       <p class="script-desc" data-en>Winner of the 2025 Beardy Does Teensyville Script Competition.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
   </div>
 
-    <div class="script-card intermediate" onclick="window.location='script-dagedawo.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-dagedawo.html'" style="cursor:pointer">
       <div class="script-name" data-zh>大哥刀我</div>
       <div class="script-name" data-en>Stab Me, Boss</div>
       <div class="script-name-zh" data-zh>死灵的复活祭典</div>
       <p class="script-desc" data-zh>小型剧本，善恶阵营争夺话语权。恶魔拥有复活能力，善良阵营须在混乱中找出真相。</p>
       <p class="script-desc" data-en>A compact script where Good and Evil vie for control. The Demon can resurrect the dead — Good must uncover the truth amid the chaos.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
 
-    <div class="script-card intermediate" onclick="window.location='script-duoluotianshi.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-duoluotianshi.html'" style="cursor:pointer">
       <div class="script-name" data-zh>堕落天使</div>
       <div class="script-name" data-en>Minion is Angel-Protected &amp; The Demon Has 2 Bluffs</div>
       <div class="script-name-zh" data-zh></div>
@@ -784,30 +743,30 @@
       <p class="script-desc" data-zh>即使这是一个江西维尔模式的游戏，恶魔仍然能获得两个不在场角色的伪装。</p>
       <p class="script-desc" data-en>Even in this Teensyville-mode game, the Demon can still bluff as 2 out-of-play roles.</p>
       <div class="script-meta">
-        <span class="diff-badge intermediate">⭐⭐ <span data-zh>进阶</span><span data-en>Intermediate</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
 
-    <div class="script-card beginner" onclick="window.location='script-zaiequgangsi.html'" style="cursor:pointer">
+    <div class="script-card" onclick="window.location='script-zaiequgangsi.html'" style="cursor:pointer">
       <div class="script-name" data-zh>灾厄·敢死队</div>
       <div class="script-name" data-en>Disaster Squad</div>
       <div class="script-name-zh" data-zh></div>
       <p class="script-desc" data-zh>入门级小型剧本，角色直观易懂。适合初次体验5-6人小局的玩家，节奏明快，说书人全程引导。</p>
       <p class="script-desc" data-en>A beginner-friendly small-group script with clear, intuitive roles. Perfect for first-time players exploring the 5–6 player format, with full Storyteller guidance throughout.</p>
       <div class="script-meta">
-        <span class="diff-badge beginner">⭐ <span data-zh>新手</span><span data-en>Beginner</span></span>
         <span class="script-players" data-zh>5～6人</span>
         <span class="script-players" data-en>5–6 players</span>
       </div>
     </div>
 
-  <!-- 特殊玩法 -->
+  <!-- 特殊脏镇模式 -->
   <div class="script-mode-header">
     <div class="script-mode-left">
-      <div class="script-mode-label" data-zh>✨ 特殊玩法</div>
+      <div class="script-mode-label" data-zh>✨ 特殊脏镇模式</div>
       <div class="script-mode-label" data-en>✨ Special Modes</div>
+      <div class="script-mode-players" data-zh>👥 2 – 20 人</div>
+      <div class="script-mode-players" data-en>👥 2 – 20 Players</div>
     </div>
     <div class="script-mode-right">
       <div class="script-mode-rule">
