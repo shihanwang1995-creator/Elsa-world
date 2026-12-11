@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>秘谋会议 · 秘谋会议 · Elsa's world</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+  :root { --black:#0a0a0a; --white:#f5f0e8; --gold:#c9a84c; --gold-light:#e8d08a; --gray:#1e1e1e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:var(--white); font-family:'Noto Sans SC','Inter',sans-serif; }
+  body.lang-en [data-zh] { display:none !important; }
+  body.lang-zh [data-en] { display:none !important; }
+  .lang-toggle { display:flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.25); border-radius:2px; overflow:hidden; cursor:pointer; user-select:none; }
+  .lang-btn { padding:6px 14px; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; color:rgba(245,240,232,0.45); transition:all 0.25s; }
+  .lang-btn.active { background:var(--gold); color:var(--black); }
+  .lang-divider { width:1px; height:20px; background:rgba(201,168,76,0.25); }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 60px; background:rgba(10,10,10,0.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(201,168,76,0.15); }
+  .nav-left { display:flex; align-items:center; gap:20px; }
+  .nav-back { display:flex; align-items:center; gap:8px; color:rgba(245,240,232,0.5); text-decoration:none; font-size:0.8rem; letter-spacing:0.08em; transition:color 0.3s; }
+  .nav-back:hover { color:var(--gold); }
+  .nav-divider { width:1px; height:18px; background:rgba(255,255,255,0.1); }
+  .nav-title { font-family:'Noto Serif SC',serif; font-size:1rem; font-weight:900; letter-spacing:0.08em; }
+  .nav-title span { color:var(--gold); font-style:italic; }
+  #hero { min-height:46vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--black); padding-top:80px; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(15,8,2,0.9) 0%, transparent 70%); }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px); background-size:60px 60px; }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:0 20px; }
+  .hero-badge { display:inline-block; border:1px solid rgba(201,168,76,0.5); color:var(--gold); font-size:0.68rem; letter-spacing:0.35em; padding:6px 22px; margin-bottom:28px; }
+  .hero-title { font-weight:900; line-height:1.05; margin-bottom:8px; }
+  .hero-title.zh { font-family:'Noto Serif SC',serif; font-size:clamp(2rem,5vw,3.5rem); }
+  .hero-title.en { font-family:'Playfair Display',serif; font-size:clamp(1.2rem,2.5vw,1.8rem); font-style:italic; color:rgba(245,240,232,0.6); }
+  .hero-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+  .hero-tag { border:1px solid rgba(201,168,76,0.3); color:var(--gold); font-size:0.72rem; padding:5px 14px; letter-spacing:0.1em; }
+  .page-section { padding:70px 60px; }
+  .page-section.dark { background:#0d0d0d; }
+  .section-label { font-size:0.68rem; letter-spacing:0.42em; color:var(--gold); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:14px; }
+  .section-label::before { content:''; display:block; width:38px; height:1px; background:var(--gold); flex-shrink:0; }
+  .section-title { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:900; line-height:1.2; margin-bottom:16px; }
+  .section-title.zh { font-family:'Noto Serif SC',serif; }
+  .section-title.en { font-family:'Playfair Display',serif; }
+  .section-desc { color:rgba(245,240,232,0.5); font-size:0.88rem; line-height:1.9; max-width:600px; }
+  .role-grid { display:block; margin-top:28px; }
+  .faction-block { display:flex; flex-direction:column; gap:2px; margin-bottom:32px; }
+  
+  .faction-block
+  .faction-block { display:flex; flex-direction:column; gap:8px; }
+  .faction-label { font-size:0.7rem; letter-spacing:0.18em; font-weight:700; padding:6px 14px; text-transform:uppercase; margin-bottom:0; }
+  .faction-label.good { background:rgba(76,175,125,0.12); color:#4caf7d; border-left:3px solid #4caf7d; }
+  .faction-label.neutral { background:rgba(74,140,186,0.12); color:#4a8cba; border-left:3px solid #4a8cba; }
+  .faction-label.evil { background:rgba(201,76,76,0.12); color:#c94c4c; border-left:3px solid #c94c4c; }
+  .faction-label.demon { background:rgba(160,30,30,0.18); color:#e05050; border-left:3px solid #e05050; }
+  .role-card { border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); cursor:pointer; overflow:hidden; transition:background 0.25s; width:100%; }
+  .role-card:hover { background:rgba(201,168,76,0.04); }
+  .role-card-header { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+  .role-name { font-family:'Noto Serif SC',serif; font-size:0.88rem; font-weight:700; }
+  .role-toggle { font-size:1rem; color:var(--gold); flex-shrink:0; }
+  .role-card-body { max-height:0; overflow:hidden; transition:max-height 0.6s ease; }
+  .role-card.open .role-card-body { max-height:3000px; }
+  .role-card-body p { padding:0 14px 14px; font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.85; }
+  .cta-bar { background:linear-gradient(135deg,#0c0800,#160f00); border-top:1px solid rgba(201,168,76,0.12); padding:60px; text-align:center; }
+  .cta-bar h2 { font-family:'Noto Serif SC',serif; font-size:1.6rem; font-weight:900; margin-bottom:12px; }
+  .cta-bar h2.en { font-family:'Playfair Display',serif; font-style:italic; }
+  .cta-bar p { color:rgba(245,240,232,0.5); font-size:0.9rem; margin-bottom:30px; line-height:1.8; }
+  .btn-primary { background:var(--gold); color:var(--black); padding:14px 44px; font-size:0.92rem; font-weight:700; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:var(--white); padding:14px 44px; font-size:0.92rem; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; border:1px solid rgba(245,240,232,0.25); clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .page-footer { background:#050505; padding:24px 60px; border-top:1px solid rgba(201,168,76,0.08); display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:rgba(245,240,232,0.22); }
+  .footer-logo { font-family:'Noto Serif SC',serif; font-weight:900; }
+  .footer-logo span { color:var(--gold); font-style:italic; }
+  @media(max-width:860px) { nav { padding:14px 22px; } .page-section { padding:60px 22px; } .role-grid { grid-template-columns:1fr; } .cta-bar { padding:50px 22px; } .page-footer { flex-direction:column; gap:10px; text-align:center; } }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="lang-zh">
+<div id="wip-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(10,10,10,0.92);border-top:1px solid rgba(201,168,76,0.4);color:#c9a84c;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:0.08em;text-align:center;padding:6px 12px;pointer-events:none;"><span data-en>Independent Redesign — Work in Progress · Portfolio demo, not an official site</span><span data-zh>独立重设计 — 进行中 · 作品集演示，非官方网站</span></div>
+
+<nav>
+  <div class="nav-left">
+    <a href="clocktower.html" class="nav-back"><span>←</span><span data-zh>返回血染钟楼</span><span data-en>Back</span></a>
+    <div class="nav-divider"></div>
+    <div></div>
+  </div>
+  <div class="lang-toggle" id="langToggle">
+    <div class="lang-btn active" id="btnZh">中文</div>
+    <div class="lang-divider"></div>
+    <div class="lang-btn" id="btnEn">EN</div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-zh>血染钟楼 · 鸦木布拉夫模式</div>
+    <div class="hero-badge" data-en>Blood on the Clocktower · Script</div>
+    <h1 class="hero-title zh" data-zh>秘谋会议</h1>
+    <h1 class="hero-title en" data-en>秘谋会议</h1>
+    <div class="hero-tags">
+      <span class="hero-tag" data-zh>👥 5-6人</span>
+      <span class="hero-tag" data-en>👥 5-6 Players</span>
+      <span class="hero-tag" data-zh>✍️ 作者：—</span>
+      <span class="hero-tag" data-en>✍️ By —</span>
+    </div>
+  </div>
+</section>
+
+<section class="page-section dark">
+  <div class="section-label" data-zh>ROLES · 角色介绍</div>
+  <div class="section-label" data-en>ROLES</div>
+  <h2 class="section-title zh" data-zh>角色列表</h2>
+  <h2 class="section-title en" data-en>Role List</h2>
+  <p class="section-desc" data-zh>点击角色卡片查看详细技能说明。</p>
+  <p class="section-desc" data-en>Click a role card to view its skill description.</p>
+  <div class="role-grid" id="roleGrid">
+    <div class="faction-block"><div class="faction-label good"><span data-zh>☀️ 镇民</span><span data-en>☀️ Townsfolk</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>祖母</span><span class="role-name" data-en>Grandmother</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「我的小心肝呀，如果你要出门，记得加件外套。这是你的保温杯。这是你的围巾。你知道我心脏不太好。要是你感冒了，或者有个三长两短，我该怎么办？」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你会得知一名善良玩家和他的角色。如果恶魔杀死了他，你也会死亡。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>祖母知道自己的孙子是谁，但是如果孙子被恶魔杀死，祖母也会死亡。在首个夜晚，祖母会得知自己的孙子——一名善良玩家的镇民或外来者角色信息。孙子不会得知自己有位祖母。如果恶魔杀死了孙子，祖母也会死亡。如果孙子通过任何其他方式死亡——例如处决，或在夜晚因其他原因死亡——祖母不会因此死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Take a jacket if you go outside, dearie. And your thermos. And your scarf. I have a weak heart, you know. Whatever would I do if you caught cold...or worse?"<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"You start knowing a good player &amp; their character. If the Demon kills them, you die too."<br>The Grandmother knows who their grandchild is, but if they are killed by the Demon, the Grandmother dies too.<br>· During the first night, the Grandmother learns their Grandchild—a good player who is a Townsfolk or Outsider. The Grandchild does not learn that they have a Grandmother.<br>· If the Demon kills the Grandchild, the Grandmother dies too. If the Grandchild dies by any other means—such as execution, or another type of death at night—the Grandmother does not also die.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>士兵</span><span class="role-name" data-en>Soldier</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「就像大卫对歌利亚所说，像忒修斯对米诺陶所说，也像阿周那对福授所说的那样……绝不。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>恶魔的负面能力对你无效。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>士兵无法被恶魔杀死。士兵无法因为恶魔的能力而死去。因此，如果小恶魔在夜晚攻击士兵，无事发生。没有任何人会死亡。小恶魔也不能再去选择攻击另外一名玩家。即使发起提名的玩家是恶魔，士兵仍然会因为处决而死亡。士兵的能力会保护自己不被恶魔的能力杀死，但无法保护自己被恶魔玩家的其他行为杀死。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"As David said to Goliath, as Theseus said to the Minotaur, as Arjuna said to Bhagadatta... No."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"You are safe from the Demon."<br>The Soldier can not be killed by the Demon.<br>· The Soldier cannot die from the Demon's ability. So, if the Imp attacks the Soldier at night, nothing happens. Nobody dies. The Imp does not get to choose another player to attack instead.<br>· The Soldier can still die by execution, even if the nominator was the Demon. The Soldier is protected from the Demon's ability to kill, not the actions of the Demon player.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>舞蛇人</span><span class="role-name" data-en>Snake Charmer</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「这位老爷……虽然我的烟斗是金色的，虽然我只要一首曲子就能驯服最狂野的灯神，但我只是一个卑贱的舞蛇人罢了，哎……听天由命吧。俗话说，人心不足蛇吞象。但不是我，这位老爷……真的不是我。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择一名存活的玩家：如果你选中了恶魔，你和他交换角色和阵营，然后他中毒。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>舞蛇人会得知哪些玩家不是恶魔……但是如果舞蛇人太过于冒失或贪婪，自己就会成为恶魔。每个夜晚，舞蛇人需要选择一名存活玩家。如果那名玩家不是恶魔，无事发生。当选中一名恶魔时，舞蛇人变成那个恶魔并转为邪恶，那名恶魔则转为善良并永久中毒。如果具有舞蛇人能力的哲学家选中了恶魔玩家并变成了新的恶魔，原本的恶魔会变成中毒的哲学家。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Effendi... I am but a humble man, but my pipe is golden and a single tune will tame the wildest djinn, Inshallah. They say that greed hangs more men than rope. But not I, Effendi... not I."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night, choose an alive player: a chosen Demon swaps characters &amp; alignments with you &amp; is then poisoned."<br>The Snake Charmer learns player after player that is not the Demon... but becomes the Demon if they get either too greedy or too bold.<br>· Each night, they choose a player. If that player is not the Demon, nothing happens. If they are the Demon, the Snake Charmer becomes that Demon and turns evil, and the Demon becomes good and poisoned permanently.<br>· If the Philosopher has the Snake Charmer ability and becomes the Demon, the Demon becomes a poisoned Philosopher.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>异教领袖</span><span class="role-name" data-en>Cult Leader</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「他们自诩聪明，却成了傻瓜。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你会转变为与你邻近的一名存活的玩家的阵营。每个白天，你可以提议所有玩家加入你的教派，如果所有善良玩家同意加入，你的阵营获胜。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>异教领袖会在所有人加入他的教派时获胜。在每个夜晚结束时，异教领袖转变为一名存活邻近玩家的阵营。每个白天，异教领袖可以公开提议组建教派，如果所有善良玩家投票加入教派，游戏立即结束，异教领袖所在阵营获胜。异教领袖可以在白天的任意时刻组建教派。加入教派的投票不需要消耗投票标记。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Thinking themselves wise, they became fools."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night, you become the alignment of an alive neighbor. If all good players choose to join your cult, your team wins."<br>The Cult Leader wins if everyone joins their cult.<br>· At the end of each night, the Cult Leader becomes the alignment of a living neighbor.<br>· Once per day, the Cult Leader may publicly choose to form a cult. If all good players vote to join the cult, the game ends immediately and the Cult Leader's team wins.<br>· The Cult Leader may form a cult at any point in the day.<br>· Voting to join a cult does not require a vote token.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>贵族</span><span class="role-name" data-en>Noble</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「讽刺的确是最不足挂齿的机智。尽管如此，先生，回应你的批评，就是一种机智。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你会得知三名玩家：其中有且只有一名玩家是邪恶的。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>贵族能得知三名玩家中的一名是邪恶的。贵族只会在第一个夜晚得知他的信息。如果贵族在游戏中途被创造，他会在自己作为贵族时的第一个夜晚得知信息。贵族得知的是两名善良玩家和一名邪恶玩家，他不会得知一名善良玩家和两名邪恶玩家，也不会得知三名邪恶玩家。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Sarcasm is indeed the lowest form of wit. But speaking in response to your criticism, Sir, it is, nevertheless, a form of wit."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"You start knowing 3 players, 1 and only 1 of which is evil."<br>The Noble learns that one of three players is evil.<br>· The Noble learns their information on the first night only.<br>· If a Noble is created mid-game, the Noble learns their information on their first night.<br>· The Noble learns two good players and one evil player. They may not learn one good player and two evil players. They may not learn three evil players.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>侍女</span><span class="role-name" data-en>Chambermaid</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「我没有看到任何不寻常的事，夫人。请原谅我，但要是我真的看到了什么，那一定不是屋子主人在大约十一点的时候溜进了教授的实验室还把那些花花绿绿的药剂混合在了一起，就如你所说的那样，女士。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择除你以外的两名存活的玩家：你会得知他们中有几人在当晚因其自身能力而被唤醒。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>侍女能得知谁在夜晚被唤醒过。每个夜晚，侍女需要选择两名玩家，并得知他们是否在当晚被唤醒过。侍女必须选择存活的玩家，且不能选择自己。这个能力不会探查出这些玩家中谁被唤醒过，仅仅是告知数量。侍女的能力只会探查到为了使用自己的能力而被唤醒的角色。该能力不会探查因任何其他原因被唤醒的角色——例如说书人唤醒爪牙让他们得知谁是恶魔，唤醒恶魔给与他在首个夜晚会获得的恶魔信息，因另一个角色的能力而唤醒一位玩家，或是不小心唤醒了某个人。如果一名角色在之前的夜晚被唤醒，但在这个夜晚没有，就不会被侍女探查到。中毒或醉酒的玩家当晚因自己的能力被唤醒，仍然会计算在内。如果侍女不小心选择了已死亡的玩家或是自己，说书人应提醒她重新选择。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"I aint seen nothin' untoward, Milady. Begging your pardon, but if I did see somethin', it certainly weren't the master o' the house sneaking into the professor's laboratory 'round eleven o'clock and mixing up fancy potions, just like you said, Miss."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night, choose 2 alive players (not yourself): you learn how many woke tonight due to their ability."<br>The Chambermaid learns who woke up at night.<br>· Each night, the Chambermaid chooses two players and learns if they woke tonight. They must choose alive players, and may not choose themself. This does not detect which of those players woke, only how many.<br>· This ability only detects characters who woke in order to use their ability. It does not detect characters who woke for any other reason—such as if the Storyteller woke a Minion to let them know who the Demon is, woke the Demon to give them their starting Demon info, woke a player due to the ability of a different character, or woke someone accidentally.<br>· If the character woke on a previous night but not this night, they are not detected by the Chambermaid.<br>· Players that woke tonight due to their ability but are drunk or poisoned still count as having woke tonight.<br>· If the Chambermaid chooses a dead player accidentally, the Storyteller prompts them to choose again.</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>🌫️ 外来者</span><span data-en>🌫️ Outsider</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>圣徒</span><span class="role-name" data-en>Saint</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「智慧带来和平。耐心孕育智慧。无需惧怕，因为恐惧消散的那一天终将到来。让我们一同祈祷，愿我们愿景一致，共赴圣洁。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你死于处决，你的阵营落败。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>圣徒在被处决时会导致游戏结束。如果圣徒因处决而死亡，游戏结束，善良阵营落败，邪恶阵营获胜。如果圣徒因处决以外的任何方式死亡——例如被恶魔杀死——游戏仍会继续。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Wisdom begets peace. Patience begets wisdom. Fear not, for the time shall come when fear too shall pass. Let us pray, and may the unity of our vision make saints of us all."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"If you die by execution, your team loses."<br>The Saint ends the game if they are executed.<br>· If the Saint dies by execution, the game ends. Good loses and evil wins.<br>· If the Saint dies in any way other than execution—such as the Demon killing them—then the game continues.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>理发师</span><span class="role-name" data-en>Barber</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「对了，你以前知不知道，理发师和手术医生其实是同一个职业？不知道？那现在你知道了。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你死亡，在当晚恶魔可以选择两名玩家（不能选择其他恶魔）交换角色。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>理发师能允许恶魔交换两名玩家的角色。玩家阵营在交换角色时保持不变。每名玩家都会得知他们变成了什么角色。恶魔可以选择不进行角色交换。如果玩家变成了一个新的角色，他们会获得新角色的能力，包括「在你的首个夜晚」的能力或已经被使用的「每局游戏限一次」的能力。如果有两名或者更多的存活恶魔，由说书人选择哪个恶魔来操作交换。恶魔可以选择自己进行角色交换。恶魔不能选择另一名恶魔玩家进行角色交换。如果一名玩家在死亡之后变成了理发师，恶魔不能在当晚交换两个玩家的角色。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Did you know that barbery and surgery were once the same profession? No? Well, now you do."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"If you died today or tonight, the Demon may choose 2 players (not another Demon) to swap characters."<br>The Barber allows the Demon to swap any 2 player's characters.<br>· The players' alignments stay the same when they swap characters. Each player learns which character they become.<br>· The Demon may choose not to swap players.<br>· If a player becomes a new character, they gain the new ability, even if it was a "you start knowing" ability or a "once per game" ability that the original character already used.<br>· If there is more than one living Demon, the Storyteller chooses which Demon makes the swap.<br>· The Demon may choose themself to swap. The Demon may not choose another Demon player to swap.<br>· If a player dies then becomes the Barber, the Demon may not swap two players' characters tonight.</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>🩸 爪牙</span><span data-en>🩸 Minion</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>红唇女郎</span><span class="role-name" data-en>Scarlet Woman</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「你曾向我展示了紫焰议会的秘密。我们也曾一起在烈火里拥抱，在欲望中交欢，在兽性的驱使下耳鬓厮磨，我将永生永世侍奉于你。但今晚，我亲爱的，我是你的主人。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果大于等于五名玩家存活时（旅行者不计算在内）恶魔死亡，你变成那个恶魔。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>红唇女郎会在恶魔死亡时变成恶魔。如果在恶魔死前有五名或更多的玩家存活；或者说，如果在恶魔死后有四名或更多的玩家存活，那么红唇女郎会立刻变成恶魔，游戏会如同恶魔尚未死亡一样继续进行。当红唇女郎的能力触发时，旅行者的数量不会计算在内。如果在恶魔被处决时少于五名玩家存活，游戏会结束，并且善良阵营获胜。如果在小恶魔选择自杀时，有五名或更多的玩家存活，必须是由红唇女郎来变成新的小恶魔（前提是，红唇女郎此时能力正常生效）。如果红唇女郎变成了恶魔，她在各种意义上都会成为恶魔。如果她被处决，善良阵营会获胜。她会在每个晚上攻击玩家。她被当作恶魔。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"You have shown me the secrets of the Council of the Purple Flame. We have lain together in fire and in lust and in beastly commune, and I am forever your servant. But tonight, my dear, I am your master."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"If there are 5 or more players alive & the Demon dies, you become the Demon. (Travellers don't count.)"<br>The Scarlet Woman becomes the Demon when the Demon dies.<br>· If there are five or more players just before the Demon dies—that is, four or more players left alive after the Demon dies—then the Scarlet Woman immediately becomes the Demon, and the game continues as if nothing happened.<br>· Travellers do not count as players when seeing if the Scarlet Woman's ability triggers.<br>· If less than five players are alive when the Demon is executed, then the game ends and good wins.<br>· If five or more players are alive when the Imp kills themself at night, the Scarlet Woman must become the new Imp.<br>· If the Scarlet Woman becomes the Demon, they are that Demon in every way. Good wins if they are executed. They attack each night. They register as the Demon.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>主谋</span><span class="role-name" data-en>Mastermind</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「怪物的触手被钉在了教堂大门上。母亲和孩子们在街上跳舞。棒极了。一切都在按我的计划进行。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果恶魔因为死于处决而因此导致游戏结束时，再额外进行一个夜晚和一个白天。在那个白天如果有玩家被处决，他的阵营落败。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>主谋在恶魔死亡后仍然有方法获胜。如果最后一名存活的恶魔死于处决，游戏继续。玩家们不会得知刚死去的是恶魔。在下一个白天，如果一名善良玩家被处决——无论该玩家是否死于处决——邪恶阵营获胜。如果一名邪恶玩家被处决，或者没有人被处决，则善良阵营获胜。已死亡的恶魔无法进行攻击，如常失去自己的能力。在这个额外的夜晚和白天，其他角色的能力会正常生效。如果恶魔死亡且只剩余两名存活玩家，游戏仍然会额外进行一天。主谋的能力为「额外进行一天一夜」，此能力会覆盖游戏常规规则。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"The tentacles of that monster are nailed to the doors of the church. Mothers and children are dancing in the street. Excellent. Everything is proceeding exactly as I have planned."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"If the Demon dies by execution (ending the game), play for 1 more day. If a player is then executed, their team loses."<br>The Mastermind can still win after the Demon is dead.<br>· If the Demon dies by execution, the game continues. The players do not learn that the Demon died. The following day, if a good player is executed—whether or not they die from it—then evil wins. If an evil player is executed or nobody is executed, then the good team wins.<br>· A dead Demon does not get to attack. They lose their ability, as normal. During this extra night and day, other characters' abilities function as normal.<br>· If the Demon dies and just two players are left alive, the game still continues for another day. The Mastermind ability says "play for one more day," and abilities override standard game rules.</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>😈 恶魔</span><span data-en>😈 Demon</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>痢蛭</span><span class="role-name" data-en>Lleech</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「美味，美味，美味，美味，美味，美味，美味，美味的脑——馅儿饼！是的。美味的老馅儿饼。我想说的就是这个。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，你要选择一名玩家：他死亡。在你的首个夜晚，你要选择一名存活的玩家：他中毒，只有他死亡时你才会一同死亡。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>痢蛭在宿主存活时存活，在宿主死亡时死亡。在首个夜晚，痢蛭会选择一名玩家，被选择的玩家会在游戏的剩余时间内都处于中毒状态。如果这名玩家存活，痢蛭就不会死亡。如果痢蛭被处决，说书人会告诉大家这名玩家仍然存活，但不会说明原因。如果这名首夜被痢蛭选择的玩家死亡，痢蛭也会死亡。如果此时只剩一名或两名玩家存活，那么善良阵营还是会获胜，因为恶魔死亡了。从第二个夜晚开始，痢蛭会攻击并杀死玩家，但不会让他中毒。如果痢蛭在游戏过程中被创造，他会在当晚令一名玩家中毒，他必须要选择一名存活的玩家。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"Tasty, tasty, tasty, tasty, tasty, tasty, tasty, tasty brai- I mean pie! Yes. Tasty pie. That's what I meant to say."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night*, choose a player: they die. You start by choosing a player: they are poisoned. You die if &amp; only if they are dead."<br>The Lleech lives if their host lives, and dies if their host dies.<br>· On the first night, the Lleech chooses a player, who is poisoned for the rest of the game.<br>· If this player is alive, the Lleech cannot die. If the Lleech is executed, the Storyteller tells the group that the player lives, but not why.<br>· If the player the Lleech chose dies, the Lleech dies as well. Good still wins if only one or two players are left alive.<br>· From the second night onwards, players the Lleech attacks die but are not poisoned.<br>· If a Lleech is created mid-game, they poison a player that night. They must choose an alive player.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>军团</span><span class="role-name" data-en>Legion</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「我们是冬日刺骨的寒风。我们是无月之夜的阴影。我们是你茶里的毒药，是你耳边的低语。我们无处不在。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，可能有一名玩家死亡。如果一项提名只有邪恶玩家投票，投票无效。你也会被当作是爪牙。[半数以上玩家为军团]<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>军团由多个恶魔组成。推荐将在场善良和邪恶玩家的数量在通常的数量上进行反转，例如十人游戏中约七名军团和三名善良玩家。非军团的玩家可以是镇民也可以是外来者，由说书人来决定。如果一项提名中至少有一名善良玩家参与投票，处决会正常发生；如果只有邪恶玩家参与了投票，那么统计票数时会记为零票。每名军团在互动时被当作恶魔，同时也被当作爪牙。由说书人来决定哪一名玩家会在夜晚死亡。如果游戏中只剩一名善良玩家存活，说书人可以宣布邪恶阵营获胜。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"We are the chill wind on a winter's day. We are the shadow in the moonless night. We are the poison in your tea and the whisper in your ear. We are everywhere."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night*, a player might die. Executions fail if only evil voted. You register as a Minion too. [Most players are Legion]"<br>Legion is many Demons.<br>· The recommended number of good and evil players is the reverse of the normal. For a 10-player game, there are roughly seven Legion and three good players.<br>· The players that are not Legion may be Townsfolk or Outsiders, in any combination.<br>· If at least one good player voted for the nomination, the execution happens as normal. If only evil players vote, the vote tally for that nominee is zero.<br>· Each Legion registers as a Minion as well as a Demon.<br>· The Storyteller chooses which player dies at night.<br>· If only one good player remains alive, the Storyteller may declare that evil wins.</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>⭐ 传奇角色</span><span data-en>⭐ Fabled</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>灯神</span><span class="role-name" data-en>Djinn</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>使用灯神的相克规则。所有玩家都会知道其内容。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>使用灯神的相克规则。所有玩家都会知道其内容。</span></p></div></div></div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2 class="zh" data-zh>准备好了吗？</h2>
+  <h2 class="en" data-en>Ready to play?</h2>
+  <p data-zh>立即预约，说书人带你深入这个剧本的世界。</p>
+  <p data-en>Book now — the Storyteller will guide you through every twist.</p>
+  <div>
+    <a href="index.html#booking" class="btn-primary" data-zh>立即预约</a>
+    <a href="index.html#booking" class="btn-primary" data-en>Book Now</a>
+    <a href="clocktower.html" class="btn-outline" data-zh>返回血染钟楼</a>
+    <a href="clocktower.html" class="btn-outline" data-en>Back to Clocktower</a>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>© 2025 Elsa's world Board Game Club</span>
+</div>
+
+<script>
+  const body = document.body;
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  function setLang(lang) {
+    body.className = 'lang-' + lang;
+    btnZh.classList.toggle('active', lang === 'zh');
+    btnEn.classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('wtwLang', lang); } catch(e) {}
+  }
+  document.getElementById('langToggle').addEventListener('click', function() {
+    setLang(body.classList.contains('lang-zh') ? 'en' : 'zh');
+  });
+  try { const s = localStorage.getItem('wtwLang'); if (s) setLang(s); } catch(e) {}
+
+  function toggleRole(el) {
+    const body = el.querySelector('.role-card-body');
+    const toggle = el.querySelector('.role-toggle');
+    const isOpen = el.classList.contains('open');
+    if (isOpen) {
+      body.style.maxHeight = '0';
+      el.classList.remove('open');
+      if (toggle) toggle.textContent = '＋';
+    } else {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      el.classList.add('open');
+      if (toggle) toggle.textContent = '－';
+    }
+  }
+</script>
+</body>
+</html>
