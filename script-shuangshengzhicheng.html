@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双生之城 · 双生之城 · Elsa's world</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+  :root { --black:#0a0a0a; --white:#f5f0e8; --gold:#c9a84c; --gold-light:#e8d08a; --gray:#1e1e1e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:var(--white); font-family:'Noto Sans SC','Inter',sans-serif; }
+  body.lang-en [data-zh] { display:none !important; }
+  body.lang-zh [data-en] { display:none !important; }
+  .lang-toggle { display:flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.25); border-radius:2px; overflow:hidden; cursor:pointer; user-select:none; }
+  .lang-btn { padding:6px 14px; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; color:rgba(245,240,232,0.45); transition:all 0.25s; }
+  .lang-btn.active { background:var(--gold); color:var(--black); }
+  .lang-divider { width:1px; height:20px; background:rgba(201,168,76,0.25); }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 60px; background:rgba(10,10,10,0.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(201,168,76,0.15); }
+  .nav-left { display:flex; align-items:center; gap:20px; }
+  .nav-back { display:flex; align-items:center; gap:8px; color:rgba(245,240,232,0.5); text-decoration:none; font-size:0.8rem; letter-spacing:0.08em; transition:color 0.3s; }
+  .nav-back:hover { color:var(--gold); }
+  .nav-divider { width:1px; height:18px; background:rgba(255,255,255,0.1); }
+  .nav-title { font-family:'Noto Serif SC',serif; font-size:1rem; font-weight:900; letter-spacing:0.08em; }
+  .nav-title span { color:var(--gold); font-style:italic; }
+  #hero { min-height:46vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--black); padding-top:80px; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(15,8,2,0.9) 0%, transparent 70%); }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px); background-size:60px 60px; }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:0 20px; }
+  .hero-badge { display:inline-block; border:1px solid rgba(201,168,76,0.5); color:var(--gold); font-size:0.68rem; letter-spacing:0.35em; padding:6px 22px; margin-bottom:28px; }
+  .hero-title { font-weight:900; line-height:1.05; margin-bottom:8px; }
+  .hero-title.zh { font-family:'Noto Serif SC',serif; font-size:clamp(2rem,5vw,3.5rem); }
+  .hero-title.en { font-family:'Playfair Display',serif; font-size:clamp(1.2rem,2.5vw,1.8rem); font-style:italic; color:rgba(245,240,232,0.6); }
+  .hero-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+  .hero-tag { border:1px solid rgba(201,168,76,0.3); color:var(--gold); font-size:0.72rem; padding:5px 14px; letter-spacing:0.1em; }
+  .page-section { padding:70px 60px; }
+  .page-section.dark { background:#0d0d0d; }
+  .section-label { font-size:0.68rem; letter-spacing:0.42em; color:var(--gold); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:14px; }
+  .section-label::before { content:''; display:block; width:38px; height:1px; background:var(--gold); flex-shrink:0; }
+  .section-title { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:900; line-height:1.2; margin-bottom:16px; }
+  .section-title.zh { font-family:'Noto Serif SC',serif; }
+  .section-title.en { font-family:'Playfair Display',serif; }
+  .section-desc { color:rgba(245,240,232,0.5); font-size:0.88rem; line-height:1.9; max-width:600px; }
+  .role-grid { display:block; margin-top:28px; }
+  .faction-block { display:flex; flex-direction:column; gap:2px; margin-bottom:32px; }
+  
+  .faction-block
+  .faction-block { display:flex; flex-direction:column; gap:8px; }
+  .faction-label { font-size:0.7rem; letter-spacing:0.18em; font-weight:700; padding:6px 14px; text-transform:uppercase; margin-bottom:0; }
+  .faction-label.good { background:rgba(76,175,125,0.12); color:#4caf7d; border-left:3px solid #4caf7d; }
+  .faction-label.neutral { background:rgba(74,140,186,0.12); color:#4a8cba; border-left:3px solid #4a8cba; }
+  .faction-label.evil { background:rgba(201,76,76,0.12); color:#c94c4c; border-left:3px solid #c94c4c; }
+  .faction-label.demon { background:rgba(160,30,30,0.18); color:#e05050; border-left:3px solid #e05050; }
+  .role-card { border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); cursor:pointer; overflow:hidden; transition:background 0.25s; width:100%; }
+  .role-card:hover { background:rgba(201,168,76,0.04); }
+  .role-card-header { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+  .role-name { font-family:'Noto Serif SC',serif; font-size:0.88rem; font-weight:700; }
+  .role-toggle { font-size:1rem; color:var(--gold); flex-shrink:0; }
+  .role-card-body { max-height:0; overflow:hidden; transition:max-height 0.6s ease; }
+  .role-card.open .role-card-body { max-height:3000px; }
+  .role-card-body p { padding:0 14px 14px; font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.85; }
+  .cta-bar { background:linear-gradient(135deg,#0c0800,#160f00); border-top:1px solid rgba(201,168,76,0.12); padding:60px; text-align:center; }
+  .cta-bar h2 { font-family:'Noto Serif SC',serif; font-size:1.6rem; font-weight:900; margin-bottom:12px; }
+  .cta-bar h2.en { font-family:'Playfair Display',serif; font-style:italic; }
+  .cta-bar p { color:rgba(245,240,232,0.5); font-size:0.9rem; margin-bottom:30px; line-height:1.8; }
+  .btn-primary { background:var(--gold); color:var(--black); padding:14px 44px; font-size:0.92rem; font-weight:700; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:var(--white); padding:14px 44px; font-size:0.92rem; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; border:1px solid rgba(245,240,232,0.25); clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .page-footer { background:#050505; padding:24px 60px; border-top:1px solid rgba(201,168,76,0.08); display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:rgba(245,240,232,0.22); }
+  .footer-logo { font-family:'Noto Serif SC',serif; font-weight:900; }
+  .footer-logo span { color:var(--gold); font-style:italic; }
+  @media(max-width:860px) { nav { padding:14px 22px; } .page-section { padding:60px 22px; } .role-grid { grid-template-columns:1fr; } .cta-bar { padding:50px 22px; } .page-footer { flex-direction:column; gap:10px; text-align:center; } }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="lang-zh">
+<div id="wip-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(10,10,10,0.92);border-top:1px solid rgba(201,168,76,0.4);color:#c9a84c;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:0.08em;text-align:center;padding:6px 12px;pointer-events:none;"><span data-en>Independent Redesign — Work in Progress · Portfolio demo, not an official site</span><span data-zh>独立重设计 — 进行中 · 作品集演示，非官方网站</span></div>
+
+<nav>
+  <div class="nav-left">
+    <a href="clocktower.html" class="nav-back"><span>←</span><span data-zh>返回血染钟楼</span><span data-en>Back</span></a>
+    <div class="nav-divider"></div>
+    <div></div>
+  </div>
+  <div class="lang-toggle" id="langToggle">
+    <div class="lang-btn active" id="btnZh">中文</div>
+    <div class="lang-divider"></div>
+    <div class="lang-btn" id="btnEn">EN</div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-zh>血染钟楼 · 鸦木布拉夫模式</div>
+    <div class="hero-badge" data-en>Blood on the Clocktower · Script</div>
+    <h1 class="hero-title zh" data-zh>双生之城</h1>
+    <h1 class="hero-title en" data-en>双生之城</h1>
+    <div class="hero-tags">
+      <span class="hero-tag" data-zh>👥 7–15人</span>
+      <span class="hero-tag" data-en>👥 7–15 Players</span>
+      <span class="hero-tag" data-zh>✍️ 作者：际尘</span>
+      <span class="hero-tag" data-en>✍️ By 际尘</span>
+    </div>
+  </div>
+</section>
+
+<section class="page-section dark">
+  <div class="section-label" data-zh>ROLES · 角色介绍</div>
+  <div class="section-label" data-en>ROLES</div>
+  <h2 class="section-title zh" data-zh>角色列表</h2>
+  <h2 class="section-title en" data-en>Role List</h2>
+  <p class="section-desc" data-zh>点击角色卡片查看详细技能说明。</p>
+  <p class="section-desc" data-en>Click a role card to view its skill description.</p>
+  <div class="role-grid" id="roleGrid">
+    <div class="faction-block"><div class="faction-label good"><span data-zh>☀️ 镇民</span><span data-en>☀️ Townsfolk</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>史莱姆</span><span class="role-name" data-en>史莱姆</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你可以选择两名其他玩家，如果他们阵营相同，一名邪恶玩家得知史莱姆在场，否则一名善良玩家得知史莱姆在场。当首次因你的能力得知史莱姆在场的玩家死亡时，你重获能力。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，你可以选择两名其他玩家，如果他们阵营相同，一名邪恶玩家得知史莱姆在场，否则一名善良玩家得知史莱姆在场。当首次因你的能力得知史莱姆在场的玩家死亡时，你重获能力。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>执旗手</span><span class="role-name" data-en>执旗手</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，一名存活善良玩家得知执旗手在场。如果你在夜晚死亡，他获得执旗手的能力。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，一名存活善良玩家得知执旗手在场。如果你在夜晚死亡，他获得执旗手的能力。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>末日预言官</span><span class="role-name" data-en>末日预言官</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你得知你将在第几夜死亡，且当晚不会有其他玩家死亡。每个夜晚，你要选择一名玩家：如果他是邪恶的，你提前一天死亡。如果你死于自身能力，一名善良玩家得知“末日降临”。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，你得知你将在第几夜死亡，且当晚不会有其他玩家死亡。每个夜晚，你要选择一名玩家：如果他是邪恶的，你提前一天死亡。如果你死于自身能力，一名善良玩家得知“末日降临”。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>竖琴手</span><span class="role-name" data-en>竖琴手</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你要写一条口令，一名善良玩家和一名邪恶玩家得知该口令。如果存活玩家不多于三名，善良阵营获胜。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，你要写一条口令，一名善良玩家和一名邪恶玩家得知该口令。如果存活玩家不多于三名，善良阵营获胜。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>吹笛手</span><span class="role-name" data-en>吹笛手</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你可以选择除你以外的三名玩家：如果他们的类型都不相同，你失去能力；如果仅有两名玩家角色类型相同，另一名玩家得知吹笛手在场。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你可以选择除你以外的三名玩家：如果他们的类型都不相同，你失去能力；如果仅有两名玩家角色类型相同，另一名玩家得知吹笛手在场。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>懂王</span><span class="role-name" data-en>懂王</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每局游戏限一次，在白天时，你可以公开宣称“没有人比我更懂［其他善良角色名］”，该角色的玩家解除一切状态，你获得该角色的能力，直到下个黎明。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每局游戏限一次，在白天时，你可以公开宣称“没有人比我更懂［其他善良角色名］”，该角色的玩家解除一切状态，你获得该角色的能力，直到下个黎明。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>工匠</span><span class="role-name" data-en>工匠</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，与邪恶玩家邻近的一名善良玩家得知工匠在场。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，与邪恶玩家邻近的一名善良玩家得知工匠在场。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>先知</span><span class="role-name" data-en>先知</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每局游戏限一次，你可以在第x个白天拜访说书人回答x个问题，随后你得知你答对了几题。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每局游戏限一次，你可以在第x个白天拜访说书人回答x个问题，随后你得知你答对了几题。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>双面间谍</span><span class="role-name" data-en>双面间谍</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择一名玩家：你得知他的角色类型。一名邪恶玩家得知一条有关你的信息，每局游戏限一次，他可以猜测谁是双面间谍，如果正确，当晚你变成一个不在场的外来者角色。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择一名玩家：你得知他的角色类型。一名邪恶玩家得知一条有关你的信息，每局游戏限一次，他可以猜测谁是双面间谍，如果正确，当晚你变成一个不在场的外来者角色。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>观测员</span><span class="role-name" data-en>观测员</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择至多三名玩家，如果当晚有邪恶角色的能力选择或影响了他们之中的玩家，你获得一条有关该玩家的信息。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择至多三名玩家，如果当晚有邪恶角色的能力选择或影响了他们之中的玩家，你获得一条有关该玩家的信息。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>草药商人</span><span class="role-name" data-en>草药商人</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个白天，你可以邀请其他玩家光顾你的药店，秘密选择其中一名玩家，当晚他不受邪恶玩家能力的影响。每局游戏限一次，效果改为他中毒或保护自己。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个白天，你可以邀请其他玩家光顾你的药店，秘密选择其中一名玩家，当晚他不受邪恶玩家能力的影响。每局游戏限一次，效果改为他中毒或保护自己。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>双生子</span><span class="role-name" data-en>双生子</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你以为你是一个在场的镇民角色，且拥有该角色的能力。如果你或者该角色的玩家死于处决，另一名玩家开始醉酒。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你以为你是一个在场的镇民角色，且拥有该角色的能力。如果你或者该角色的玩家死于处决，另一名玩家开始醉酒。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>🌫️ 外来者</span><span data-en>🌫️ Outsider</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>渥金</span><span class="role-name" data-en>渥金</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你是善良的，在第四个夜晚死亡。你首次在夜晚被邪恶玩家选择时，转变为邪恶阵营，一名善良玩家得知“渥金已离去”，随后他代替你成为目标。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你是善良的，在第四个夜晚死亡。你首次在夜晚被邪恶玩家选择时，转变为邪恶阵营，一名善良玩家得知“渥金已离去”，随后他代替你成为目标。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>睡鼠</span><span class="role-name" data-en>睡鼠</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名邪恶玩家知道你在场，每局游戏限一次，他可以猜测谁是睡鼠：如果猜测正确，他选择一名玩家在夜晚不再被唤醒。你在夜晚只能听到“嘶嘶嘶”的声音。你死亡后保留能力。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名邪恶玩家知道你在场，每局游戏限一次，他可以猜测谁是睡鼠：如果猜测正确，他选择一名玩家在夜晚不再被唤醒。你在夜晚只能听到“嘶嘶嘶”的声音。你死亡后保留能力。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>机关触发者</span><span class="role-name" data-en>机关触发者</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你死亡后的某时刻会突然听见“咔嗒！”，最后举手的存活善良玩家死亡且被当作存活。如果你对外来者疯狂，当晚可能会有一名邪恶玩家行动两次，即使你已死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你死亡后的某时刻会突然听见“咔嗒！”，最后举手的存活善良玩家死亡且被当作存活。如果你对外来者疯狂，当晚可能会有一名邪恶玩家行动两次，即使你已死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>弗兰肯斯坦</span><span class="role-name" data-en>弗兰肯斯坦</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你要选择三名其他玩家，说书人将他们的能力重新排列组合后成为你的能力，但你不知道是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，你要选择三名其他玩家，说书人将他们的能力重新排列组合后成为你的能力，但你不知道是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>🩸 爪牙</span><span data-en>🩸 Minion</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>迷雾人</span><span class="role-name" data-en>迷雾人</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你要选择一个善良角色：你拥有该角色能力且会被当作善良的该角色。如果该角色在场，他中毒，你得知他是谁，且他会被当作邪恶的迷雾人。【-1外来者】。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，你要选择一个善良角色：你拥有该角色能力且会被当作善良的该角色。如果该角色在场，他中毒，你得知他是谁，且他会被当作邪恶的迷雾人。【-1外来者】。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>死寂</span><span class="role-name" data-en>死寂</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择一名玩家：当晚他不会被唤醒，如果他私聊说书人，他可能会死亡。在下个黄昏前，如果他对自己本应被唤醒疯狂，他可能会被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择一名玩家：当晚他不会被唤醒，如果他私聊说书人，他可能会死亡。在下个黄昏前，如果他对自己本应被唤醒疯狂，他可能会被处决。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>死亡牧者</span><span class="role-name" data-en>死亡牧者</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你可能被当作恶魔角色，如果你首次死于处决，你存活但被当作死亡，且获得能力：如果恶魔死亡，你与该恶魔交换角色（不刷新能力），一名存活善良玩家得知“献祭完成”。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你可能被当作恶魔角色，如果你首次死于处决，你存活但被当作死亡，且获得能力：如果恶魔死亡，你与该恶魔交换角色（不刷新能力），一名存活善良玩家得知“献祭完成”。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>双子龙</span><span class="role-name" data-en>双子龙</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，你要选择一名玩家和一个角色：如果他是该角色，他获得一枚龙蛋。【+对立阵营的双子龙】</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，你要选择一名玩家和一个角色：如果他是该角色，他获得一枚龙蛋。【+对立阵营的双子龙】</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>😈 恶魔</span><span data-en>😈 Demon</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>地城领主</span><span class="role-name" data-en>地城领主</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你可以随时查看魔典并提出打破规则的建议，当说书人第三次打破规则时，一名善良玩家得知“魔王降临”。在你的首个夜晚，你可以选择获得一个其他恶魔角色的能力。如果说书人被处决，善良阵营获胜。【无爪牙】</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你可以随时查看魔典并提出打破规则的建议，当说书人第三次打破规则时，一名善良玩家得知“魔王降临”。在你的首个夜晚，你可以选择获得一个其他恶魔角色的能力。如果说书人被处决，善良阵营获胜。【无爪牙】</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>瓦尔拉文</span><span class="role-name" data-en>瓦尔拉文</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>在你的首个夜晚，你要选择两个角色（至多一个镇民），说书人可能会开始制造这些角色在场的假象。每个夜晚*，你要选择一名玩家：他死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>在你的首个夜晚，你要选择两个角色（至多一个镇民），说书人可能会开始制造这些角色在场的假象。每个夜晚*，你要选择一名玩家：他死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>魂火</span><span class="role-name" data-en>魂火</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>两名善良玩家是恶魔、中毒且必定产生错误信息，爪牙代替恶魔获取初始恶魔信息，并得知这两名玩家的角色。每个夜晚*，爪牙们商议决定让一名玩家死亡。所有玩家都知道魂火在场。【-1恶魔，+1镇民】</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>两名善良玩家是恶魔、中毒且必定产生错误信息，爪牙代替恶魔获取初始恶魔信息，并得知这两名玩家的角色。每个夜晚*，爪牙们商议决定让一名玩家死亡。所有玩家都知道魂火在场。【-1恶魔，+1镇民】</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>惨绝戏子</span><span class="role-name" data-en>惨绝戏子</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，你要选择一名玩家：他死亡。你死于处决后保留能力且在结算游戏胜利条件时被当作存活。【+1外来者；邪恶阵营胜利条件改为处决所有初始爪牙和恶魔】</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，你要选择一名玩家：他死亡。你死于处决后保留能力且在结算游戏胜利条件时被当作存活。【+1外来者；邪恶阵营胜利条件改为处决所有初始爪牙和恶魔】</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>🧳 旅行者</span><span data-en>🧳 Traveler</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>冒险者</span><span class="role-name" data-en>冒险者</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你拥有一枚20面骰，每个白天限一次：你可以发表一个公开声明，如果投掷结果大于等于说书人设定的挑战值，挑战成功。如果投掷结果为20，说书人可以给你一些额外的奖励。如果投掷结果小于挑战值的一半，你立即被流放。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你拥有一枚20面骰，每个白天限一次：你可以发表一个公开声明，如果投掷结果大于等于说书人设定的挑战值，挑战成功。如果投掷结果为20，说书人可以给你一些额外的奖励。如果投掷结果小于挑战值的一半，你立即被流放。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>全视之眼</span><span class="role-name" data-en>全视之眼</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每局游戏限一次，在夜晚时，你可以查看魔典并写一句话给一名对立阵营的玩家（此后该玩家阵营无法被转变），随后你被移出游戏。你死亡后保留能力。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每局游戏限一次，在夜晚时，你可以查看魔典并写一句话给一名对立阵营的玩家（此后该玩家阵营无法被转变），随后你被移出游戏。你死亡后保留能力。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>⭐ 传奇角色</span><span data-en>⭐ Fabled</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>独奏家</span><span class="role-name" data-en>独奏家</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>旅行者会被非旅行者角色的能力当作不在游戏中，但恶魔仍然可以选择杀死旅行者。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>旅行者会被非旅行者角色的能力当作不在游戏中，但恶魔仍然可以选择杀死旅行者。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>上古石碑</span><span class="role-name" data-en>上古石碑</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>①最多只会有一名善良玩家转变为邪恶，当有更多的玩家将要转变为邪恶阵营时，他们可能会以为自己转变为邪恶阵营。②地城领主无法让玩家转变阵营。③如果惨绝戏子在场，当只有两名玩家实际存活时，善良阵营获胜。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>①最多只会有一名善良玩家转变为邪恶，当有更多的玩家将要转变为邪恶阵营时，他们可能会以为自己转变为邪恶阵营。②地城领主无法让玩家转变阵营。③如果惨绝戏子在场，当只有两名玩家实际存活时，善良阵营获胜。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>龙蛋</span><span class="role-name" data-en>龙蛋</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>得到龙蛋的玩家会得知此事。玩家根据拥有的龙蛋颗数获得以下效果：一枚，失去能力；两枚，可以选择一个善良角色，如果该角色不在场，变为那个角色；三枚，立即死于处决，即使因任何原因不会死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>得到龙蛋的玩家会得知此事。玩家根据拥有的龙蛋颗数获得以下效果：一枚，失去能力；两枚，可以选择一个善良角色，如果该角色不在场，变为那个角色；三枚，立即死于处决，即使因任何原因不会死亡。</span></p></div></div></div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2 class="zh" data-zh>准备好了吗？</h2>
+  <h2 class="en" data-en>Ready to play?</h2>
+  <p data-zh>立即预约，说书人带你深入这个剧本的世界。</p>
+  <p data-en>Book now — the Storyteller will guide you through every twist.</p>
+  <div>
+    <a href="index.html#booking" class="btn-primary" data-zh>立即预约</a>
+    <a href="index.html#booking" class="btn-primary" data-en>Book Now</a>
+    <a href="clocktower.html" class="btn-outline" data-zh>返回血染钟楼</a>
+    <a href="clocktower.html" class="btn-outline" data-en>Back to Clocktower</a>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>© 2025 Elsa's world Board Game Club</span>
+</div>
+
+<script>
+  const body = document.body;
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  function setLang(lang) {
+    body.className = 'lang-' + lang;
+    btnZh.classList.toggle('active', lang === 'zh');
+    btnEn.classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('wtwLang', lang); } catch(e) {}
+  }
+  document.getElementById('langToggle').addEventListener('click', function() {
+    setLang(body.classList.contains('lang-zh') ? 'en' : 'zh');
+  });
+  try { const s = localStorage.getItem('wtwLang'); if (s) setLang(s); } catch(e) {}
+
+  function toggleRole(el) {
+    const body = el.querySelector('.role-card-body');
+    const toggle = el.querySelector('.role-toggle');
+    const isOpen = el.classList.contains('open');
+    if (isOpen) {
+      body.style.maxHeight = '0';
+      el.classList.remove('open');
+      if (toggle) toggle.textContent = '＋';
+    } else {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      el.classList.add('open');
+      if (toggle) toggle.textContent = '－';
+    }
+  }
+</script>
+</body>
+</html>

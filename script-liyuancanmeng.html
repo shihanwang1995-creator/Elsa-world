@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梨园残梦 · 梨园残梦 · Elsa's world</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+  :root { --black:#0a0a0a; --white:#f5f0e8; --gold:#c9a84c; --gold-light:#e8d08a; --gray:#1e1e1e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:var(--white); font-family:'Noto Sans SC','Inter',sans-serif; }
+  body.lang-en [data-zh] { display:none !important; }
+  body.lang-zh [data-en] { display:none !important; }
+  .lang-toggle { display:flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.25); border-radius:2px; overflow:hidden; cursor:pointer; user-select:none; }
+  .lang-btn { padding:6px 14px; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; color:rgba(245,240,232,0.45); transition:all 0.25s; }
+  .lang-btn.active { background:var(--gold); color:var(--black); }
+  .lang-divider { width:1px; height:20px; background:rgba(201,168,76,0.25); }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 60px; background:rgba(10,10,10,0.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(201,168,76,0.15); }
+  .nav-left { display:flex; align-items:center; gap:20px; }
+  .nav-back { display:flex; align-items:center; gap:8px; color:rgba(245,240,232,0.5); text-decoration:none; font-size:0.8rem; letter-spacing:0.08em; transition:color 0.3s; }
+  .nav-back:hover { color:var(--gold); }
+  .nav-divider { width:1px; height:18px; background:rgba(255,255,255,0.1); }
+  .nav-title { font-family:'Noto Serif SC',serif; font-size:1rem; font-weight:900; letter-spacing:0.08em; }
+  .nav-title span { color:var(--gold); font-style:italic; }
+  #hero { min-height:46vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--black); padding-top:80px; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(15,8,2,0.9) 0%, transparent 70%); }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px); background-size:60px 60px; }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:0 20px; }
+  .hero-badge { display:inline-block; border:1px solid rgba(201,168,76,0.5); color:var(--gold); font-size:0.68rem; letter-spacing:0.35em; padding:6px 22px; margin-bottom:28px; }
+  .hero-title { font-weight:900; line-height:1.05; margin-bottom:8px; }
+  .hero-title.zh { font-family:'Noto Serif SC',serif; font-size:clamp(2rem,5vw,3.5rem); }
+  .hero-title.en { font-family:'Playfair Display',serif; font-size:clamp(1.2rem,2.5vw,1.8rem); font-style:italic; color:rgba(245,240,232,0.6); }
+  .hero-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+  .hero-tag { border:1px solid rgba(201,168,76,0.3); color:var(--gold); font-size:0.72rem; padding:5px 14px; letter-spacing:0.1em; }
+  .page-section { padding:70px 60px; }
+  .page-section.dark { background:#0d0d0d; }
+  .section-label { font-size:0.68rem; letter-spacing:0.42em; color:var(--gold); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:14px; }
+  .section-label::before { content:''; display:block; width:38px; height:1px; background:var(--gold); flex-shrink:0; }
+  .section-title { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:900; line-height:1.2; margin-bottom:16px; }
+  .section-title.zh { font-family:'Noto Serif SC',serif; }
+  .section-title.en { font-family:'Playfair Display',serif; }
+  .section-desc { color:rgba(245,240,232,0.5); font-size:0.88rem; line-height:1.9; max-width:600px; }
+  .role-grid { display:block; margin-top:28px; }
+  .faction-block { display:flex; flex-direction:column; gap:2px; margin-bottom:32px; }
+  
+  .faction-block
+  .faction-block { display:flex; flex-direction:column; gap:8px; }
+  .faction-label { font-size:0.7rem; letter-spacing:0.18em; font-weight:700; padding:6px 14px; text-transform:uppercase; margin-bottom:0; }
+  .faction-label.good { background:rgba(76,175,125,0.12); color:#4caf7d; border-left:3px solid #4caf7d; }
+  .faction-label.neutral { background:rgba(74,140,186,0.12); color:#4a8cba; border-left:3px solid #4a8cba; }
+  .faction-label.evil { background:rgba(201,76,76,0.12); color:#c94c4c; border-left:3px solid #c94c4c; }
+  .faction-label.demon { background:rgba(160,30,30,0.18); color:#e05050; border-left:3px solid #e05050; }
+  .role-card { border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); cursor:pointer; overflow:hidden; transition:background 0.25s; width:100%; }
+  .role-card:hover { background:rgba(201,168,76,0.04); }
+  .role-card-header { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+  .role-name { font-family:'Noto Serif SC',serif; font-size:0.88rem; font-weight:700; }
+  .role-toggle { font-size:1rem; color:var(--gold); flex-shrink:0; }
+  .role-card-body { max-height:0; overflow:hidden; transition:max-height 0.6s ease; }
+  .role-card.open .role-card-body { max-height:3000px; }
+  .role-card-body p { padding:0 14px 14px; font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.85; }
+  .cta-bar { background:linear-gradient(135deg,#0c0800,#160f00); border-top:1px solid rgba(201,168,76,0.12); padding:60px; text-align:center; }
+  .cta-bar h2 { font-family:'Noto Serif SC',serif; font-size:1.6rem; font-weight:900; margin-bottom:12px; }
+  .cta-bar h2.en { font-family:'Playfair Display',serif; font-style:italic; }
+  .cta-bar p { color:rgba(245,240,232,0.5); font-size:0.9rem; margin-bottom:30px; line-height:1.8; }
+  .btn-primary { background:var(--gold); color:var(--black); padding:14px 44px; font-size:0.92rem; font-weight:700; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:var(--white); padding:14px 44px; font-size:0.92rem; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; border:1px solid rgba(245,240,232,0.25); clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .page-footer { background:#050505; padding:24px 60px; border-top:1px solid rgba(201,168,76,0.08); display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:rgba(245,240,232,0.22); }
+  .footer-logo { font-family:'Noto Serif SC',serif; font-weight:900; }
+  .footer-logo span { color:var(--gold); font-style:italic; }
+  @media(max-width:860px) { nav { padding:14px 22px; } .page-section { padding:60px 22px; } .role-grid { grid-template-columns:1fr; } .cta-bar { padding:50px 22px; } .page-footer { flex-direction:column; gap:10px; text-align:center; } }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="lang-zh">
+<div id="wip-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(10,10,10,0.92);border-top:1px solid rgba(201,168,76,0.4);color:#c9a84c;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:0.08em;text-align:center;padding:6px 12px;pointer-events:none;"><span data-en>Independent Redesign — Work in Progress · Portfolio demo, not an official site</span><span data-zh>独立重设计 — 进行中 · 作品集演示，非官方网站</span></div>
+
+<nav>
+  <div class="nav-left">
+    <a href="clocktower.html" class="nav-back"><span>←</span><span data-zh>返回血染钟楼</span><span data-en>Back</span></a>
+    <div class="nav-divider"></div>
+    <div></div>
+  </div>
+  <div class="lang-toggle" id="langToggle">
+    <div class="lang-btn active" id="btnZh">中文</div>
+    <div class="lang-divider"></div>
+    <div class="lang-btn" id="btnEn">EN</div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-zh>血染钟楼 · 鸦木布拉夫模式</div>
+    <div class="hero-badge" data-en>Blood on the Clocktower · Script</div>
+    <h1 class="hero-title zh" data-zh>梨园残梦</h1>
+    <h1 class="hero-title en" data-en>梨园残梦</h1>
+    <div class="hero-tags">
+      <span class="hero-tag" data-zh>👥 5–15人</span>
+      <span class="hero-tag" data-en>👥 5–15 Players</span>
+      <span class="hero-tag" data-zh>✍️ 作者：痴愚＆鸭镇、lei</span>
+      <span class="hero-tag" data-en>✍️ By 痴愚＆鸭镇、lei</span>
+    </div>
+  </div>
+</section>
+
+<section class="page-section dark">
+  <div class="section-label" data-zh>ROLES · 角色介绍</div>
+  <div class="section-label" data-en>ROLES</div>
+  <h2 class="section-title zh" data-zh>角色列表</h2>
+  <h2 class="section-title en" data-en>Role List</h2>
+  <p class="section-desc" data-zh>点击角色卡片查看详细技能说明。</p>
+  <p class="section-desc" data-en>Click a role card to view its skill description.</p>
+  <div class="role-grid" id="roleGrid">
+    <div class="faction-block"><div class="faction-label good"><span data-zh>☀️ 镇民</span><span data-en>☀️ Townsfolk</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>状元郎</span><span class="role-name" data-en>状元郎</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个剧目的首个夜晚，你会得知你与你的搭档最近的距离之间，有多少名存活的善良玩家。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个剧目的首个夜晚，你会得知你与你的搭档最近的距离之间，有多少名存活的善良玩家。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>诗人</span><span class="role-name" data-en>诗人</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个剧目的首个夜晚，你会得知主演位于你的哪一侧（左/右）。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个剧目的首个夜晚，你会得知主演位于你的哪一侧（左/右）。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>武夫</span><span class="role-name" data-en>武夫</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个剧目的首个夜晚，你会得知任意两名邪恶玩家之间的距离。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个剧目的首个夜晚，你会得知任意两名邪恶玩家之间的距离。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>戏曲大家</span><span class="role-name" data-en>戏曲大家</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择一个善良角色：你可能会获得该角色的能力，直到下个黄昏。你可能会被当作任何角色类型（生旦净丑）。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择一个善良角色：你可能会获得该角色的能力，直到下个黄昏。你可能会被当作任何角色类型（生旦净丑）。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>附马爷</span><span class="role-name" data-en>附马爷</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你会得知一种角色类型（生旦净丑）有多少名玩家，直到场上所有的角色类型你都得知过一次。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你会得知一种角色类型（生旦净丑）有多少名玩家，直到场上所有的角色类型你都得知过一次。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>郎中</span><span class="role-name" data-en>郎中</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择除你以外的一名玩家：你会得知该玩家与你上次选择的玩家的角色类型是否相同。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择除你以外的一名玩家：你会得知该玩家与你上次选择的玩家的角色类型是否相同。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>负心汉</span><span class="role-name" data-en>负心汉</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你是善良的，你随时可以与另一名玩家组成搭档，且失去原来的搭档。如果有玩家“疯狂”地证明你是负心汉，你可能被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你是善良的，你随时可以与另一名玩家组成搭档，且失去原来的搭档。如果有玩家“疯狂”地证明你是负心汉，你可能被处决。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>谏官</span><span class="role-name" data-en>谏官</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果被你提名的玩家（与上个白天不同）是邪恶玩家，他当晚不会因其自身能力而被唤醒。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果被你提名的玩家（与上个白天不同）是邪恶玩家，他当晚不会因其自身能力而被唤醒。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>天子</span><span class="role-name" data-en>天子</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>饰反派。如果你死亡，当晚你要选择一名存活的玩家：如果他不是主演，你和他交换角色和阵营。[无搭档]</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>饰反派。如果你死亡，当晚你要选择一名存活的玩家：如果他不是主演，你和他交换角色和阵营。[无搭档]</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>曲作家</span><span class="role-name" data-en>曲作家</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>饰反派。你知道谁是主演。每局游戏限一次，在白天时，你可以公开声明变更当前剧目，然后你被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>饰反派。你知道谁是主演。每局游戏限一次，在白天时，你可以公开声明变更当前剧目，然后你被处决。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>🌫️ 外来者</span><span data-en>🌫️ Outsider</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>女元帅</span><span class="role-name" data-en>女元帅</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个剧目的首个夜晚，你会得知你的搭档以及与他邻近的存活玩家中有多少种角色类型（生旦净丑）。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个剧目的首个夜晚，你会得知你的搭档以及与他邻近的存活玩家中有多少种角色类型（生旦净丑）。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>丫鬟</span><span class="role-name" data-en>丫鬟</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你会得知一个在场角色。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你会得知一个在场角色。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>郡主</span><span class="role-name" data-en>郡主</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，你要选择一名存活的玩家：当晚主演的负面能力对你无效，如果你选中了邪恶玩家或者丑角，你死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，你要选择一名存活的玩家：当晚主演的负面能力对你无效，如果你选中了邪恶玩家或者丑角，你死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>妃子</span><span class="role-name" data-en>妃子</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你在被提名后公开声明“绝艳惊人出汉宫，红颜命薄古今同”，可能会有一名参与投票的玩家代替你被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你在被提名后公开声明“绝艳惊人出汉宫，红颜命薄古今同”，可能会有一名参与投票的玩家代替你被处决。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>含冤女</span><span class="role-name" data-en>含冤女</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你死于处决，说书人会宣布“血溅白练，六月飞雪，大旱三年”，随后，对你的死亡负最大责任的玩家需要以哭腔发言直到下个黄昏，否则他可能被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你死于处决，说书人会宣布“血溅白练，六月飞雪，大旱三年”，随后，对你的死亡负最大责任的玩家需要以哭腔发言直到下个黄昏，否则他可能被处决。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>痴情女</span><span class="role-name" data-en>痴情女</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你的搭档在夜晚死亡，你会和他一同死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你的搭档在夜晚死亡，你会和他一同死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>太后</span><span class="role-name" data-en>太后</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你是善良的且你的搭档死亡，你获得他的能力。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你是善良的且你的搭档死亡，你获得他的能力。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>千金</span><span class="role-name" data-en>千金</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>饰反派。每个夜晚，你要选择一名玩家：该玩家中毒且发言只能是“小生/小女子身体不适，改日再聊”直到下个黄昏，否则他可能被处决。每局游戏限一次，你可以改为选择说书人。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>饰反派。每个夜晚，你要选择一名玩家：该玩家中毒且发言只能是“小生/小女子身体不适，改日再聊”直到下个黄昏，否则他可能被处决。每局游戏限一次，你可以改为选择说书人。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>🩸 爪牙</span><span data-en>🩸 Minion</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>青天大老爷</span><span class="role-name" data-en>青天大老爷</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你会得知一条有关主演的信息，但你可能会得知错误信息（这些信息正确与错误交替）。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你会得知一条有关主演的信息，但你可能会得知错误信息（这些信息正确与错误交替）。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>将军</span><span class="role-name" data-en>General</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「我没时间跟你谈条件。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>所有玩家都知道你是将军。其他玩家不能使用自身能力选择你。每个白天，你可以公开声明“取尔项上人头”，然后选择除你以外的一名玩家和你猜拳：输了的玩家死亡。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>将军清楚哪个阵营更具有优势。如果善良阵营更具优势，说书人会给出大拇指朝上的手势。如果邪恶阵营更具优势，说书人会给出大拇指朝下的手势。如果双方势均力敌，说书人会给出大拇指水平指向一侧的手势。说书人需要对阵营的优势做出判断，考量因素包括每个阵营存活的玩家数量、善良阵营获取的信息程度、邪恶阵营的伪装取信程度、玩家们即将打算处决谁，以及恶魔玩家的游戏经验等。说书人判断的是将军被唤醒的那一刻更具有优势的阵营。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"I don't have time for quotes."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night, you learn which alignment the Storyteller believes is winning: good, evil, or neither."<br>The General knows who is winning.<br>· If the good team is winning, the Storyteller gives a thumbs up. If the evil team is winning, the Storyteller gives a thumbs down. If neither is winning, or the Storyteller isn't sure, they give a thumbs to the side.<br>· The Storyteller judges which team is winning. Many factors may be included: how many players of each team are alive, how much information the good team has, how successful the evil team's bluffs seem, which players the group wants to execute next, or how experienced the Demon player is.<br>· The Storyteller decides who is winning at the point that the General wakes. Previous events in the night may affect their decision.</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>侠客</span><span class="role-name" data-en>侠客</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果没有人“疯狂”地证明你是侠客，在你的第三个黎明，说书人会宣布“十年磨一剑，一朝试锋芒”，随后的每个白天，你可以公开选择一名玩家：他死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果没有人“疯狂”地证明你是侠客，在你的第三个黎明，说书人会宣布“十年磨一剑，一朝试锋芒”，随后的每个白天，你可以公开选择一名玩家：他死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>权臣</span><span class="role-name" data-en>权臣</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>饰反派。所有玩家都知道你是权臣。在白天时，你可以公开选择除你以外的一名存活的玩家：他失去能力且发言只能是奉承你或胡言乱语且会替你死亡，直到你下次选择，否则他可能被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>饰反派。所有玩家都知道你是权臣。在白天时，你可以公开选择除你以外的一名存活的玩家：他失去能力且发言只能是奉承你或胡言乱语且会替你死亡，直到你下次选择，否则他可能被处决。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>😈 恶魔</span><span data-en>😈 Demon</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>扫把星</span><span class="role-name" data-en>扫把星</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你不知道你是扫把星。你以为你是一个生角、旦角或净角，但其实你不是。所有玩家都知道扫把星入场。每次变更剧目时，可能会有一名玩家变成扫把星，即使扫把星不在场。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你不知道你是扫把星。你以为你是一个生角、旦角或净角，但其实你不是。所有玩家都知道扫把星入场。每次变更剧目时，可能会有一名玩家变成扫把星，即使扫把星不在场。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>腐儒</span><span class="role-name" data-en>腐儒</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你不知道你是腐儒，你以为你是一个生角或净角，但其实你不是。你可能会被当作邪恶阵营、生角或净角。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你不知道你是腐儒，你以为你是一个生角或净角，但其实你不是。你可能会被当作邪恶阵营、生角或净角。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>⭐ 传奇角色</span><span data-en>⭐ Fabled</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：铡美案</span><span class="role-name" data-en>剧目：铡美案</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名生角饰演陈世美。【陈世美：饰主演。每个夜晚*，你要选择一名存活的玩家：他死亡。如果你死亡，你的搭档变成陈世美】——且看包公怒斩渣男陈世美狗头。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名生角饰演陈世美。【陈世美：饰主演。每个夜晚*，你要选择一名存活的玩家：他死亡。如果你死亡，你的搭档变成陈世美】——且看包公怒斩渣男陈世美狗头。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：霸王别姬</span><span class="role-name" data-en>剧目：霸王别姬</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名旦角饰演虞美人，一名反派饰演楚霸王。【虞美人：饰主演。楚霸王知道你是虞美人】【楚霸王：饰反派。每个剧目限一次，在白天时，你可以重复公开选择玩家猜拳，直到你输了，输了的玩家都死亡。即使你已死亡。】——共品项羽与虞姬的末路情歌。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名旦角饰演虞美人，一名反派饰演楚霸王。【虞美人：饰主演。楚霸王知道你是虞美人】【楚霸王：饰反派。每个剧目限一次，在白天时，你可以重复公开选择玩家猜拳，直到你输了，输了的玩家都死亡。即使你已死亡。】——共品项羽与虞姬的末路情歌。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：倩女幽魂</span><span class="role-name" data-en>剧目：倩女幽魂</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名旦角饰演聂小倩、他的搭档饰演宁采臣。【聂小倩：饰主演。每个夜晚*，你要选择一名存活的玩家：他死亡。】【宁采臣：饰反派。如果你已死亡，聂小倩每个夜晚都可以额外行动一次。】——围观聂小倩与宁采臣的人鬼虐恋。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名旦角饰演聂小倩、他的搭档饰演宁采臣。【聂小倩：饰主演。每个夜晚*，你要选择一名存活的玩家：他死亡。】【宁采臣：饰反派。如果你已死亡，聂小倩每个夜晚都可以额外行动一次。】——围观聂小倩与宁采臣的人鬼虐恋。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：牡丹亭</span><span class="role-name" data-en>剧目：牡丹亭</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一个生角饰演柳梦梅、一名死亡玩家饰演杜丽娘。【柳梦梅：饰主演。你不知道你是柳梦梅、你的搭档不知道阵营发生了转变，杜丽娘会知道你是柳梦梅。】【杜丽娘：饰反派。每个夜晚*，你要选择一名存活的玩家：他死亡，即使你已死亡。】——见证杜丽娘与柳梦梅的惊美爱情。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一个生角饰演柳梦梅、一名死亡玩家饰演杜丽娘。【柳梦梅：饰主演。你不知道你是柳梦梅、你的搭档不知道阵营发生了转变，杜丽娘会知道你是柳梦梅。】【杜丽娘：饰反派。每个夜晚*，你要选择一名存活的玩家：他死亡，即使你已死亡。】——见证杜丽娘与柳梦梅的惊美爱情。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：钟馗嫁妹</span><span class="role-name" data-en>剧目：钟馗嫁妹</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名净角饰演钟馗。【钟馗：饰主演。每个夜晚，你要选择一名存活的玩家（所有玩家都会得知你选了谁）：只要他存活，在白天结束时会有一名玩家死亡。】——亲历钟馗奉命拔剑镇压魑魅魍魉。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名净角饰演钟馗。【钟馗：饰主演。每个夜晚，你要选择一名存活的玩家（所有玩家都会得知你选了谁）：只要他存活，在白天结束时会有一名玩家死亡。】——亲历钟馗奉命拔剑镇压魑魅魍魉。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：白蛇传</span><span class="role-name" data-en>剧目：白蛇传</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名旦角饰演白娘子。每天提名开始前加入竞选环节，愿意竞选的玩家依次发言后所有玩家投票，得票最高的玩家饰演法海，直到下个黎明。【白娘子：饰主演。每个夜晚*，你要选择一名存活玩家：他死亡。】【法海：其他玩家不能使用自身能力选择你，只有你才能发起提名。】——回忆许仙与白素贞的人妖殊途。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名旦角饰演白娘子。每天提名开始前加入竞选环节，愿意竞选的玩家依次发言后所有玩家投票，得票最高的玩家饰演法海，直到下个黎明。【白娘子：饰主演。每个夜晚*，你要选择一名存活玩家：他死亡。】【法海：其他玩家不能使用自身能力选择你，只有你才能发起提名。】——回忆许仙与白素贞的人妖殊途。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>剧目：武松打虎</span><span class="role-name" data-en>剧目：武松打虎</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>一名生角饰演武松，一名善良玩家饰演虎。【武松：饰主演。每个夜晚，你要选择一名玩家：他醉酒。如果你选中了虎，改为他死亡。】【虎：每个夜晚*，你要选择一名存活的玩家：他死亡。如果你选中了武松，改为你死亡。】——目睹武松酒后暴打国家保护动物。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>一名生角饰演武松，一名善良玩家饰演虎。【武松：饰主演。每个夜晚，你要选择一名玩家：他醉酒。如果你选中了虎，改为他死亡。】【虎：每个夜晚*，你要选择一名存活的玩家：他死亡。如果你选中了武松，改为你死亡。】——目睹武松酒后暴打国家保护动物。</span></p></div></div></div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2 class="zh" data-zh>准备好了吗？</h2>
+  <h2 class="en" data-en>Ready to play?</h2>
+  <p data-zh>立即预约，说书人带你深入这个剧本的世界。</p>
+  <p data-en>Book now — the Storyteller will guide you through every twist.</p>
+  <div>
+    <a href="index.html#booking" class="btn-primary" data-zh>立即预约</a>
+    <a href="index.html#booking" class="btn-primary" data-en>Book Now</a>
+    <a href="clocktower.html" class="btn-outline" data-zh>返回血染钟楼</a>
+    <a href="clocktower.html" class="btn-outline" data-en>Back to Clocktower</a>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>© 2025 Elsa's world Board Game Club</span>
+</div>
+
+<script>
+  const body = document.body;
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  function setLang(lang) {
+    body.className = 'lang-' + lang;
+    btnZh.classList.toggle('active', lang === 'zh');
+    btnEn.classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('wtwLang', lang); } catch(e) {}
+  }
+  document.getElementById('langToggle').addEventListener('click', function() {
+    setLang(body.classList.contains('lang-zh') ? 'en' : 'zh');
+  });
+  try { const s = localStorage.getItem('wtwLang'); if (s) setLang(s); } catch(e) {}
+
+  function toggleRole(el) {
+    const body = el.querySelector('.role-card-body');
+    const toggle = el.querySelector('.role-toggle');
+    const isOpen = el.classList.contains('open');
+    if (isOpen) {
+      body.style.maxHeight = '0';
+      el.classList.remove('open');
+      if (toggle) toggle.textContent = '＋';
+    } else {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      el.classList.add('open');
+      if (toggle) toggle.textContent = '－';
+    }
+  }
+</script>
+</body>
+</html>
