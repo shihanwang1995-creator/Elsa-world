@@ -25,6 +25,7 @@
     --c-detective: #c9a84c;
     --c-elite:     #8a6a3a;
     --c-drinking:  #7a3a6a;
+    --c-k:         #8fbf3f;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -156,6 +157,7 @@
   .filter-btn[data-theme="机制"].active  { background: var(--c-mechanic);  border-color: var(--c-mechanic); }
   .filter-btn[data-theme="刑侦"].active  { background: var(--c-detective); border-color: var(--c-detective); }
   .filter-btn[data-theme="豪门"].active  { background: var(--c-elite);     border-color: var(--c-elite); }
+  .filter-btn[data-theme="K的游戏"].active  { background: var(--c-k);  border-color: var(--c-k); color: var(--black); }
   .filter-btn[data-theme="酒本"].active  { background: var(--c-drinking);  border-color: var(--c-drinking); }
 
   /* SEARCH */
@@ -231,6 +233,8 @@
   .script-card[data-primary-theme="机制"]::before,  .script-card.t-机制::before  { background: var(--c-mechanic); }
   .script-card[data-primary-theme="刑侦"]::before,  .script-card.t-刑侦::before  { background: var(--c-detective); }
   .script-card[data-primary-theme="豪门"]::before,  .script-card.t-豪门::before  { background: var(--c-elite); }
+  .script-card[data-primary-theme="K的游戏"]::before { background: var(--c-k); }
+  .script-card[data-primary-theme="K的游戏"]::after { background: radial-gradient(ellipse 80% 60% at 0% 50%, rgba(143,191,63,0.08) 0%, transparent 70%); }
   .script-card[data-primary-theme="酒本"]::before,  .script-card.t-酒本::before  { background: var(--c-drinking); }
 
   .script-card[data-primary-theme="硬核"]::after  { background: radial-gradient(ellipse 80% 60% at 0% 50%, rgba(201,76,76,0.08) 0%, transparent 70%); }
@@ -368,8 +372,8 @@
     <div class="hero-icon">🎭</div>
     <h1 class="hero-title zh" data-zh>剧本杀</h1>
     <h1 class="hero-title en" data-en>Script (Murder Mystery)</h1>
-    <p class="hero-sub" data-zh>163 剧本 <span>·</span> 专业主持人 <span>·</span> 4～8人 <span>·</span> 2～10小时</p>
-    <p class="hero-sub" data-en>163 Scripts <span>·</span> Professional DM <span>·</span> 4–8 Players <span>·</span> 2–10 hrs</p>
+    <p class="hero-sub" data-zh>203 剧本 <span>·</span> 专业主持人 <span>·</span> 4～8人 <span>·</span> 2～10小时</p>
+    <p class="hero-sub" data-en>203 Scripts <span>·</span> Professional DM <span>·</span> 4–8 Players <span>·</span> 2–10 hrs</p>
     <div class="hero-tags">
       <span class="hero-tag" style="border-color:rgba(201,76,76,0.4);color:#c94c4c" data-zh>硬核</span>
       <span class="hero-tag" style="border-color:rgba(201,76,76,0.4);color:#c94c4c" data-en>Hardcore</span>
@@ -389,6 +393,8 @@
       <span class="hero-tag" style="border-color:rgba(201,168,76,0.4);color:#c9a84c" data-en>Detective</span>
       <span class="hero-tag" style="border-color:rgba(138,106,58,0.4);color:#8a6a3a" data-zh>豪门</span>
       <span class="hero-tag" style="border-color:rgba(138,106,58,0.4);color:#8a6a3a" data-en>Elite</span>
+      <span class="hero-tag" style="border-color:rgba(143,191,63,0.4);color:#8fbf3f" data-zh>K的游戏</span>
+      <span class="hero-tag" style="border-color:rgba(143,191,63,0.4);color:#8fbf3f" data-en>K Games</span>
       <span class="hero-tag" style="border-color:rgba(122,58,106,0.4);color:#7a3a6a" data-zh>酒本</span>
       <span class="hero-tag" style="border-color:rgba(122,58,106,0.4);color:#7a3a6a" data-en>Drinking</span>
     </div>
@@ -411,6 +417,7 @@
   <button class="filter-btn" data-theme="机制" onclick="filterTheme('机制')"><span data-zh>机制</span><span data-en>Mechanic</span></button>
   <button class="filter-btn" data-theme="刑侦" onclick="filterTheme('刑侦')"><span data-zh>刑侦</span><span data-en>Detective</span></button>
   <button class="filter-btn" data-theme="豪门" onclick="filterTheme('豪门')"><span data-zh>豪门</span><span data-en>Elite</span></button>
+  <button class="filter-btn" data-theme="K的游戏" onclick="filterTheme('K的游戏')"><span data-zh>K的游戏</span><span data-en>K Games</span></button>
   <button class="filter-btn" data-theme="酒本" onclick="filterTheme('酒本')"><span data-zh>酒本</span><span data-en>Drinking</span></button>
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
@@ -549,6 +556,17 @@
     <div class="script-grid" id="grid-豪门"></div>
   </div>
 
+  <!-- K的游戏 -->
+  <div class="theme-block" id="block-K的游戏">
+    <div class="theme-header">
+      <div class="theme-dot" style="background:var(--c-k)"></div>
+      <div class="theme-title" data-zh>K的游戏</div>
+      <div class="theme-title" data-en>K Games</div>
+      <span class="theme-count" id="count-K的游戏"></span>
+    </div>
+    <div class="script-grid" id="grid-K的游戏"></div>
+  </div>
+
 </div>
 
 <!-- CTA -->
@@ -604,7 +622,7 @@
   // ── SCRIPT DATA ──
   // All 153 scripts — theme will be populated later
   // Format: [name, dm, theme, players, duration, price]
-const SLUG_MAP = {"诡计患者的谜题": "the-puzzle-of-the-schemes", "豪门1：丹水山庄": "elite-1-the-scarlet-water-manor", "豪门2：傀儡的记忆": "elite-2-memories-of-a-puppet", "豪门3：幽灵复仇": "elite-3-phantom-revenge", "豪门5：孝衣新娘": "elite-5-the-mourning-bride", "豪门6：跌落的玫瑰": "elite-6-the-fallen-rose", "豪门7：珠帘异梦": "elite-7-strange-dreams-behind-the-bead-curtain", "豪门9：槿园孤花": "elite-9-the-lone-flower-of-jinyuan", "豪门10：紫藤夫人": "elite-10-lady-wisteria", "豪门11：水袖情": "elite-11-dance-of-the-water-sleeves", "豪门14：岳麓山下": "elite-14-beneath-yuelu-mountain", "豪门15：鄂西山灵": "elite-15-the-mountain-spirit-of-western-hubei", "豪门21：野狐悠谈": "elite-21-the-wild-foxs-tale", "豪门22：雾起云浮": "elite-22-mist-and-clouds-rising", "豪门23：期须乃至": "elite-23-until-the-day-arrives", "豪门26：望海祠": "elite-26-the-sea-watching-shrine", "豪门27：仪式之门": "elite-27-the-gate-of-ceremony", "豪门28：枉痴心": "elite-28-a-heart-in-vain", "豪门31：冥海缒幽": "elite-31-descent-into-the-underworld-sea", "豪门34：魍魉塔": "elite-34-the-tower-of-spirits", "豪门35：雨异妍": "elite-35-rain-strange-and-beautiful", "猫岛谋杀循环": "the-murder-loop-on-the-cat-island", "七日囚徒": "prisoners-of-seven-days", "贵阴贱璧": "time-is-money", "七月十三日": "july-13th", "離家出走/离家出走": "leave-home", "弥留": "on-the-brink", "须臾": "in-a-moment", "曦和失焰": "total-solar-eclipse", "月下沙利叶": "sariel-under-the-moon", "挟剑惊风": "sword-in-the-storm", "北宋奇案·汴京": "northern-dynasty-strange-case-bianjing", "恋路十六夜": "sixteen-nights-on-the-road-to-love", "一叶障木": "one-leaf-obscures-the-forest", "北原千夜Ⅱ烈烈朝晖": "kitahara-chiya-ii-blazing-morning-light", "猎人笔记：正午": "hunters-notes-its-high-noon", "罗拉西里的巫女": "the-witch-of-rolasiry", "关于北原千夜的一切": "everything-about-kitahara-chiya", "Re：新世界": "re-new-world", "权倾天下": "power-over-all-under-heaven", "青山云海": "green-mountains-and-sea-of-clouds", "水镜八奇": "eight-wonders-of-the-water-mirror", "将至": "approaching", "犯罪屋2持斧奥夫": "axe-killer", "粉灯": "pink-light", "山百合怒放的冬夜": "mountain-lilies-in-full-bloom-on-a-winter-night", "第7号嫌疑人": "criminal-suspect-no-7", "来电": "incoming-call", "酒中仙": "the-immortal-in-the-wine", "备忘录：死后即阅": "the-notebook-read-it-after-death", "山田洋子": "yoko", "暗黑者：七宗欲": "eumenides-2-seven-desire", "青楼2": "the-house-of-pleasure-ii", "野の蔷薇2：落椿": "wild-rose-ii-falling-camellia", "Mojito": "mojito", "告别诗": "farewell-poem", "通缉令·掘齿者": "wanted-the-tooth-digger", "叫爸爸": "call-me-father", "人偶之匣": "the-puppets-box", "雾鸦馆": "fog-crow-mansion", "作者不详": "unknown-story", "风中有朵雨做的云": "a-rain-cloud-in-the-wind", "一座城": "a-whole-city", "马丁内斯死在惊奇馆": "matrinez-died-in-the-museum", "漓川怪谈簿": "the-odd-tales-of-rikawa", "木夕僧之戏": "the-puppet-play-of-monk-muxi", "眠梦不老泉": "slumber-in-the-immortal-spring", "涂川": "river-of-the-three-crossings", "蜕变俱乐部": "transformation-club", "神明·酒局": "reception-of-the-gods", "山之神": "the-mountain-god", "宝格丽之夜": "a-bulgari-night", "戏精的诞生": "the-birth-of-the-drama-queen", "窗边的女人": "the-woman-by-the-window", "病娇男孩的精分日记": "the-yandere-boys-split-personality-diary", "病娇男孩的恋爱日记": "the-yandere-boys-love-diary", "孤城": "the-isolated-city", "青楼": "the-house-of-pleasure", "悲鸣城怪奇谋杀始末": "the-castle-of-screams", "豪门43：应邪化仆": "elite-43-turned-servant-of-evil", "因火成烟": "the-smoke-was-because-of-fire", "巧夺天工·默剧师": "master-of-mime", "豪门42：双影共秀": "elite-42-twin-shadows-in-bloom", "死不容观": "death-is-not-the-end-of-life", "猫岛2犬山谋杀循环": "cat-island-ii-the-murder-loop-on-the-dog-mountain", "如是我观": "as-i-see-it", "曼陀罗的安魂曲": "requiem-for-the-mandrake-flower", "豪门39：离地三寸": "elite-39-three-inches-off-the-ground", "豪门45：猫大侠": "elite-45-the-cat-hero", "酒大奇迹": "the-great-drinking-miracle", "豪门4：惊魂醉阳楼": "elite-4-the-haunted-zuiyang-tower", "豪门8：孽岛疑云": "elite-8-shadows-over-sin-island", "豪门12：嗜睡蔷薇": "elite-12-the-sleeping-rose", "豪门13：裂镜重圆": "elite-13-the-shattered-mirror-restored", "豪门16：月落洼": "elite-16-moonfall-hollow", "豪门17：待月弑杀": "elite-17-waiting-for-the-moon-to-kill", "豪门18：章东镇迷案": "elite-18-the-mystery-of-zhangdong-town", "豪门19：绝崖雕": "elite-19-the-eagle-of-the-sheer-cliff", "豪门20：失真的旋律": "elite-20-distorted-melody", "豪门24：泉之馆": "elite-24-the-spring-pavilion", "豪门25：复泉楼": "elite-25-the-returning-spring-tower", "豪门29：孤舟萤": "elite-29-the-lone-boats-firefly", "豪门30：曼娜": "elite-30-manna", "豪门32：诅家庄": "elite-32-the-cursed-family-estate", "豪门33：春味社": "elite-33-the-spring-taste-society", "豪门36：先灵祭": "elite-36-ancestor-spirit-ritual", "豪门37：蠹蟲": "elite-37-the-woodworm", "豪门38：烛影额妆": "elite-38-candlelight-and-painted-brows", "豪门40：暗波崖": "elite-40-dark-wave-cliff", "豪门41:歧路梢": "elite-41-the-fork-in-the-road", "豪门44：蛇聘": "elite-44-the-serpents-betrothal", "芥子：弥望之川": "mustard-seed-the-river-of-endless-view", "周公游记": "duke-zhous-travel-journal", "此时彼刻之人": "the-person-of-this-moment-and-that", "十字馆事件": "the-cross-manor-incident", "艾希什影院：无人循环": "ashes-theatre-poetry-of-the-prophet", "三分天下": "the-three-kingdoms", "怪谈事务所：破界": "the-strange-tales-office-breaking-the-boundary", "虚构推理2：狩猎": "fictional-reasoning-ii-the-hunt", "刀鞘": "scabbard", "白衣倾城": "white-robe-city-in-ruin", "就像水消失在水中": "like-water-disappearing-into-water", "造访者·人非物是": "visitors-and-people-are-non-things", "inside终章：七个密室": "inside-final-chapter-seven-locked-rooms", "一座城2": "a-whole-city-ii", "请将我深埋": "bury-me-deep", "丁达尔克的神奇夜": "the-night-adventure-at-tintark-library", "年轮": "tree-rings", "蜇蜂之死": "us-invitation", "死者在幻夜中醒来": "the-dead-awaken-in-the-phantom-night", "虚拟游戏": "virtual-game", "月光下的持刀者": "knife-holder-in-the-moonlight", "有间客栈": "there-is-an-inn", "再见萤火虫": "farewell-firefly", "市井狂人": "market-maniac", "坠入深渊": "falling-into-the-abyss", "老槐树": "the-old-locust-tree", "末班车": "the-last-train", "两点半/02:30": "horror-story-02-30", "一点半/01：30": "horror-story-01-30", "鲸鱼马戏团": "the-next-life", "野の蔷薇": "wild-rose", "兵临城下": "homeland", "来解决一切的名侦探也死了": "the-well-known-detective-who-came-to-solve-all-problems-has-also-died", "推理作家的谋杀艺术": "the-murder-arts-of-mystery-writers", "安美纳斯DE死亡推想": "the-death-theories-of-the-anonymous", "不良少女与独眼Kitty猫": "the-delinquent-girl-and-one-eyed-hello-kitty", "关于Y的奇迹": "the-miracle-of-y", "豪门46：山鬼母": "elite-46", "豪门47：蒺藜之行": "elite-47", "王不见王": "wang-bu-jian-wang", "单身有罪": "single-is-guilty", "出逃连体村": "escape-conjoined-village", "今天您死循环了吗": "did-you-die-in-a-loop-today", "浮世奇案簿·长安": "chronicles-of-strange-cases-changan", "红豆": "red-bean", "观白觉喜": "guanbai-juexi", "小泉先生的点灯会": "mr-koizumis-lamp-lighting-gathering", "藏木于林": "hiding-a-tree-in-the-forest", "流氓叙事": "a-rogues-narrative", "白昼2：如果长夜无明": "daylight-ii-if-the-long-night-has-no-dawn", "如果白昼落尽": "if-the-daylight-fades-away", "观身不净": "contemplating-the-bodys-impurity"};
+const SLUG_MAP = {"诡计患者的谜题": "the-puzzle-of-the-schemes", "豪门1：丹水山庄": "elite-1-the-scarlet-water-manor", "豪门2：傀儡的记忆": "elite-2-memories-of-a-puppet", "豪门3：幽灵复仇": "elite-3-phantom-revenge", "豪门5：孝衣新娘": "elite-5-the-mourning-bride", "豪门6：跌落的玫瑰": "elite-6-the-fallen-rose", "豪门7：珠帘异梦": "elite-7-strange-dreams-behind-the-bead-curtain", "豪门9：槿园孤花": "elite-9-the-lone-flower-of-jinyuan", "豪门10：紫藤夫人": "elite-10-lady-wisteria", "豪门11：水袖情": "elite-11-dance-of-the-water-sleeves", "豪门14：岳麓山下": "elite-14-beneath-yuelu-mountain", "豪门15：鄂西山灵": "elite-15-the-mountain-spirit-of-western-hubei", "豪门21：野狐悠谈": "elite-21-the-wild-foxs-tale", "豪门22：雾起云浮": "elite-22-mist-and-clouds-rising", "豪门23：期须乃至": "elite-23-until-the-day-arrives", "豪门26：望海祠": "elite-26-the-sea-watching-shrine", "豪门27：仪式之门": "elite-27-the-gate-of-ceremony", "豪门28：枉痴心": "elite-28-a-heart-in-vain", "豪门31：冥海缒幽": "elite-31-descent-into-the-underworld-sea", "豪门34：魍魉塔": "elite-34-the-tower-of-spirits", "豪门35：雨异妍": "elite-35-rain-strange-and-beautiful", "猫岛谋杀循环": "the-murder-loop-on-the-cat-island", "七日囚徒": "prisoners-of-seven-days", "贵阴贱璧": "time-is-money", "七月十三日": "july-13th", "離家出走/离家出走": "leave-home", "弥留": "on-the-brink", "须臾": "in-a-moment", "曦和失焰": "total-solar-eclipse", "月下沙利叶": "sariel-under-the-moon", "挟剑惊风": "sword-in-the-storm", "北宋奇案·汴京": "northern-dynasty-strange-case-bianjing", "恋路十六夜": "sixteen-nights-on-the-road-to-love", "一叶障木": "one-leaf-obscures-the-forest", "北原千夜Ⅱ烈烈朝晖": "kitahara-chiya-ii-blazing-morning-light", "猎人笔记：正午": "hunters-notes-its-high-noon", "罗拉西里的巫女": "the-witch-of-rolasiry", "关于北原千夜的一切": "everything-about-kitahara-chiya", "Re：新世界": "re-new-world", "权倾天下": "power-over-all-under-heaven", "青山云海": "green-mountains-and-sea-of-clouds", "水镜八奇": "eight-wonders-of-the-water-mirror", "将至": "approaching", "犯罪屋2持斧奥夫": "axe-killer", "粉灯": "pink-light", "山百合怒放的冬夜": "mountain-lilies-in-full-bloom-on-a-winter-night", "第7号嫌疑人": "criminal-suspect-no-7", "来电": "incoming-call", "酒中仙": "the-immortal-in-the-wine", "备忘录：死后即阅": "the-notebook-read-it-after-death", "山田洋子": "yoko", "暗黑者：七宗欲": "eumenides-2-seven-desire", "青楼2": "the-house-of-pleasure-ii", "野の蔷薇2：落椿": "wild-rose-ii-falling-camellia", "Mojito": "mojito", "告别诗": "farewell-poem", "通缉令·掘齿者": "wanted-the-tooth-digger", "叫爸爸": "call-me-father", "人偶之匣": "the-puppets-box", "雾鸦馆": "fog-crow-mansion", "作者不详": "unknown-story", "风中有朵雨做的云": "a-rain-cloud-in-the-wind", "一座城": "a-whole-city", "马丁内斯死在惊奇馆": "matrinez-died-in-the-museum", "漓川怪谈簿": "the-odd-tales-of-rikawa", "木夕僧之戏": "the-puppet-play-of-monk-muxi", "眠梦不老泉": "slumber-in-the-immortal-spring", "涂川": "river-of-the-three-crossings", "蜕变俱乐部": "transformation-club", "神明·酒局": "reception-of-the-gods", "山之神": "the-mountain-god", "宝格丽之夜": "a-bulgari-night", "戏精的诞生": "the-birth-of-the-drama-queen", "窗边的女人": "the-woman-by-the-window", "病娇男孩的精分日记": "the-yandere-boys-split-personality-diary", "病娇男孩的恋爱日记": "the-yandere-boys-love-diary", "孤城": "the-isolated-city", "青楼": "the-house-of-pleasure", "悲鸣城怪奇谋杀始末": "the-castle-of-screams", "豪门43：应邪化仆": "elite-43-turned-servant-of-evil", "因火成烟": "the-smoke-was-because-of-fire", "巧夺天工·默剧师": "master-of-mime", "豪门42：双影共秀": "elite-42-twin-shadows-in-bloom", "死不容观": "death-is-not-the-end-of-life", "猫岛2犬山谋杀循环": "cat-island-ii-the-murder-loop-on-the-dog-mountain", "如是我观": "as-i-see-it", "曼陀罗的安魂曲": "requiem-for-the-mandrake-flower", "豪门39：离地三寸": "elite-39-three-inches-off-the-ground", "豪门45：猫大侠": "elite-45-the-cat-hero", "酒大奇迹": "the-great-drinking-miracle", "豪门4：惊魂醉阳楼": "elite-4-the-haunted-zuiyang-tower", "豪门8：孽岛疑云": "elite-8-shadows-over-sin-island", "豪门12：嗜睡蔷薇": "elite-12-the-sleeping-rose", "豪门13：裂镜重圆": "elite-13-the-shattered-mirror-restored", "豪门16：月落洼": "elite-16-moonfall-hollow", "豪门17：待月弑杀": "elite-17-waiting-for-the-moon-to-kill", "豪门18：章东镇迷案": "elite-18-the-mystery-of-zhangdong-town", "豪门19：绝崖雕": "elite-19-the-eagle-of-the-sheer-cliff", "豪门20：失真的旋律": "elite-20-distorted-melody", "豪门24：泉之馆": "elite-24-the-spring-pavilion", "豪门25：复泉楼": "elite-25-the-returning-spring-tower", "豪门29：孤舟萤": "elite-29-the-lone-boats-firefly", "豪门30：曼娜": "elite-30-manna", "豪门32：诅家庄": "elite-32-the-cursed-family-estate", "豪门33：春味社": "elite-33-the-spring-taste-society", "豪门36：先灵祭": "elite-36-ancestor-spirit-ritual", "豪门37：蠹蟲": "elite-37-the-woodworm", "豪门38：烛影额妆": "elite-38-candlelight-and-painted-brows", "豪门40：暗波崖": "elite-40-dark-wave-cliff", "豪门41:歧路梢": "elite-41-the-fork-in-the-road", "豪门44：蛇聘": "elite-44-the-serpents-betrothal", "芥子：弥望之川": "mustard-seed-the-river-of-endless-view", "周公游记": "duke-zhous-travel-journal", "此时彼刻之人": "the-person-of-this-moment-and-that", "十字馆事件": "the-cross-manor-incident", "艾希什影院：无人循环": "ashes-theatre-poetry-of-the-prophet", "三分天下": "the-three-kingdoms", "怪谈事务所：破界": "the-strange-tales-office-breaking-the-boundary", "虚构推理2：狩猎": "fictional-reasoning-ii-the-hunt", "刀鞘": "scabbard", "白衣倾城": "white-robe-city-in-ruin", "就像水消失在水中": "like-water-disappearing-into-water", "造访者·人非物是": "visitors-and-people-are-non-things", "inside终章：七个密室": "inside-final-chapter-seven-locked-rooms", "一座城2": "a-whole-city-ii", "请将我深埋": "bury-me-deep", "丁达尔克的神奇夜": "the-night-adventure-at-tintark-library", "年轮": "tree-rings", "蜇蜂之死": "us-invitation", "死者在幻夜中醒来": "the-dead-awaken-in-the-phantom-night", "虚拟游戏": "virtual-game", "月光下的持刀者": "knife-holder-in-the-moonlight", "有间客栈": "there-is-an-inn", "再见萤火虫": "farewell-firefly", "市井狂人": "market-maniac", "坠入深渊": "falling-into-the-abyss", "老槐树": "the-old-locust-tree", "末班车": "the-last-train", "两点半/02:30": "horror-story-02-30", "一点半/01：30": "horror-story-01-30", "鲸鱼马戏团": "the-next-life", "野の蔷薇": "wild-rose", "兵临城下": "homeland", "来解决一切的名侦探也死了": "the-well-known-detective-who-came-to-solve-all-problems-has-also-died", "推理作家的谋杀艺术": "the-murder-arts-of-mystery-writers", "安美纳斯DE死亡推想": "the-death-theories-of-the-anonymous", "不良少女与独眼Kitty猫": "the-delinquent-girl-and-one-eyed-hello-kitty", "关于Y的奇迹": "the-miracle-of-y", "豪门46：山鬼母": "elite-46", "豪门47：蒺藜之行": "elite-47", "王不见王": "wang-bu-jian-wang", "单身有罪": "single-is-guilty", "出逃连体村": "escape-conjoined-village", "今天您死循环了吗": "did-you-die-in-a-loop-today", "浮世奇案簿·长安": "chronicles-of-strange-cases-changan", "红豆": "red-bean", "观白觉喜": "guanbai-juexi", "小泉先生的点灯会": "mr-koizumis-lamp-lighting-gathering", "藏木于林": "hiding-a-tree-in-the-forest", "流氓叙事": "a-rogues-narrative", "白昼2：如果长夜无明": "daylight-ii-if-the-long-night-has-no-dawn", "如果白昼落尽": "if-the-daylight-fades-away", "观身不净": "contemplating-the-bodys-impurity", "K1：游轮迷影": "k1-shadows-on-the-cruise", "K2：黑夜传说": "k2-legend-of-the-dark-night", "K3：大疫": "k3-the-great-plague", "K4：觉醒": "k4-awakening", "K5：杀死巫师": "k5-kill-the-wizard", "K6：后天魔之谜": "k6-mystery-of-the-acquired-demon", "K7：星火号": "k7-starfire", "K8：望雀": "k8-the-watching-sparrow", "K9：疯人塔": "k9-tower-of-the-mad", "K10：梁溪诡影": "k10-phantoms-of-liangxi", "K11：再见苏西": "k11-goodbye-suzy", "K12：娘娘千岁": "k12-long-live-your-grace", "K13：群星落幕时": "k13-when-the-stars-set", "K14：动物监友会": "k14-animal-inmates-society", "K15：屠龙之证": "k15-proof-of-dragon-slaying", "K16：血色唐人街": "k16-bloody-chinatown", "K17：临渊客栈": "k17-abyss-edge-inn", "K18：谁与争疯": "k18-who-competes-in-madness", "K19：生日快乐": "k19-happy-birthday", "K20：决战洗剪吹": "k20-showdown-wash-cut-blow-dry", "K21：迷失航班": "k21-the-lost-flight", "K22：妖猫出长安": "k22-demon-cat-leaves-changan", "K23：诚如恶魔低语": "k23-as-the-demon-whispers", "K24：惊魂青金": "k24-lapis-lazuli-terror", "K25：小白船上的哭声": "k25-cries-on-the-little-white-boat", "K26：六民绘卷": "k26-scroll-of-the-six-commoners", "K27：隐秘关系": "k27-hidden-relationships", "K28：女帝攻略": "k28-the-empresss-strategy", "宇宙奇点": "cosmic-singularity", "双生探案": "twin-investigation", "嫌疑人X没有现身": "suspect-x-doesnt-show-up", "嫌疑人X没有现身2": "suspect-x-doesnt-show-up-2", "雪松郡公立医院": "cedar-county-public-hospital", "消失的第五人": "the-vanished-fifth-person", "仁馨精神病院": "renxin-psychiatric-hospital", "恋物癖": "fetishism", "诡寓实录1：罗士茜公寓": "strange-apartment-records-1", "诡寓实录2：谭山高校": "strange-apartment-records-2", "诡寓实录3：慈爱新生": "strange-apartment-records-3", "1988致命记录": "1988-fatal-records"};
 
   const SCRIPTS = [
     ["诡计患者的谜题","欧姆、Elsa","硬核","6(3男3女)","8小时","$65","The Puzzle of the Schemes"],
@@ -769,14 +787,54 @@ const SLUG_MAP = {"诡计患者的谜题": "the-puzzle-of-the-schemes", "豪门1
     ["流氓叙事","Elsa","情感","—","—","—","A Rogue's Narrative"],
     ["白昼2：如果长夜无明","Elsa","情感","—","—","—","Daylight II: If the Long Night Has No Dawn"],
     ["如果白昼落尽","Elsa","情感","—","—","—","If the Daylight Fades Away"],
-    ["观身不净","Elsa","还原","—","—","—","Contemplating the Body's Impurity"]
+    ["观身不净","Elsa","还原","—","—","—","Contemplating the Body's Impurity"],
+    ["K1：游轮迷影","Elsa","K的游戏","6","—","—","K1: Shadows on the Cruise"],
+    ["K2：黑夜传说","Elsa","K的游戏","7","—","—","K2: Legend of the Dark Night"],
+    ["K3：大疫","Elsa","K的游戏","6","—","—","K3: The Great Plague"],
+    ["K4：觉醒","Elsa","K的游戏","4","—","—","K4: Awakening"],
+    ["K5：杀死巫师","Elsa","K的游戏","6","—","—","K5: Kill the Wizard"],
+    ["K6：后天魔之谜","Elsa","K的游戏","5","—","—","K6: The Mystery of the Acquired Demon"],
+    ["K7：星火号","Elsa","K的游戏","5","—","—","K7: Starfire"],
+    ["K8：望雀","Elsa","K的游戏","4","—","—","K8: The Watching Sparrow"],
+    ["K9：疯人塔","Elsa","K的游戏","5","—","—","K9: The Tower of the Mad"],
+    ["K10：梁溪诡影","Elsa","K的游戏","5","—","—","K10: Phantoms of Liangxi"],
+    ["K11：再见苏西","Elsa","K的游戏","5","—","—","K11: Goodbye, Suzy"],
+    ["K12：娘娘千岁","Elsa","K的游戏","5","—","—","K12: Long Live, Your Grace"],
+    ["K13：群星落幕时","Elsa","K的游戏","3","—","—","K13: When the Stars Set"],
+    ["K14：动物监友会","Elsa","K的游戏","5","—","—","K14: The Animal Inmates Society"],
+    ["K15：屠龙之证","Elsa","K的游戏","5","—","—","K15: Proof of Dragon Slaying"],
+    ["K16：血色唐人街","Elsa","K的游戏","6","—","—","K16: Bloody Chinatown"],
+    ["K17：临渊客栈","Elsa","K的游戏","6","—","—","K17: The Abyss-Edge Inn"],
+    ["K18：谁与争疯","Elsa","K的游戏","5","—","—","K18: Who Competes in Madness"],
+    ["K19：生日快乐","Elsa","K的游戏","5","—","—","K19: Happy Birthday"],
+    ["K20：决战洗剪吹","Elsa","K的游戏","6","—","—","K20: Showdown: Wash, Cut & Blow-Dry"],
+    ["K21：迷失航班","Elsa","K的游戏","5","—","—","K21: The Lost Flight"],
+    ["K22：妖猫出长安","Elsa","K的游戏","5","—","—","K22: The Demon Cat Leaves Chang'an"],
+    ["K23：诚如恶魔低语","Elsa","K的游戏","5","—","—","K23: As the Demon Whispers"],
+    ["K24：惊魂青金","Elsa","K的游戏","—","—","—","K24: Lapis Lazuli Terror"],
+    ["K25：小白船上的哭声","Elsa","K的游戏","5","—","—","K25: Cries on the Little White Boat"],
+    ["K26：六民绘卷","Elsa","K的游戏","5","—","—","K26: Scroll of the Six Commoners"],
+    ["K27：隐秘关系","Elsa","K的游戏","6","—","—","K27: Hidden Relationships"],
+    ["K28：女帝攻略","Elsa","K的游戏","6","—","—","K28: The Empress's Strategy"],
+    ["宇宙奇点","Elsa","还原","2","—","—","Cosmic Singularity"],
+    ["双生探案","Elsa","还原","2","—","—","Twin Investigation"],
+    ["嫌疑人X没有现身","Elsa","还原","3","—","—","Suspect X Doesn't Show Up"],
+    ["嫌疑人X没有现身2","Elsa","还原","3","—","—","Suspect X Doesn't Show Up 2"],
+    ["雪松郡公立医院","Elsa","还原","1","—","—","Cedar County Public Hospital"],
+    ["消失的第五人","Elsa","还原","1","—","—","The Vanished Fifth Person"],
+    ["仁馨精神病院","Elsa","还原","1","—","—","Renxin Psychiatric Hospital"],
+    ["恋物癖","Elsa","还原","1","—","—","Fetishism"],
+    ["诡寓实录1：罗士茜公寓","Elsa","还原","1","—","—","Strange Apartment Records 1: Luoshixi Apartment"],
+    ["诡寓实录2：谭山高校","Elsa","还原","1","—","—","Strange Apartment Records 2: Tanshan High School"],
+    ["诡寓实录3：慈爱新生","Elsa","还原","1","—","—","Strange Apartment Records 3: Ci'ai New Life"],
+    ["1988致命记录","Elsa","还原","1","—","—","1988 Fatal Records"]
   ];
 
-  const THEMES = ["硬核","还原","欢乐","情感","恐怖","阵营","机制","刑侦","豪门","酒本"];
+  const THEMES = ["硬核","还原","欢乐","情感","恐怖","阵营","机制","刑侦","豪门","酒本","K的游戏"];
   const THEME_NAMES_EN = {
     "硬核":"Hardcore","还原":"Restore","欢乐":"Fun","情感":"Emotional",
     "恐怖":"Horror","阵营":"Faction","机制":"Mechanic","刑侦":"Detective","豪门":"Elite",
-    "酒本":"Drinking",
+    "酒本":"Drinking","K的游戏":"K Games",
     "未分类":"Uncategorised"
   };
 
