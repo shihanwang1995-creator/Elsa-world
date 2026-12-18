@@ -71,13 +71,16 @@
   .footer-logo span { color:var(--gold); font-style:italic; }
   @media(max-width:860px) { nav { padding:14px 22px; } .page-section { padding:60px 22px; } .role-grid { grid-template-columns:1fr; } .cta-bar { padding:50px 22px; } .page-footer { flex-direction:column; gap:10px; text-align:center; } }
 </style>
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body class="lang-zh">
+<div id="wip-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(10,10,10,0.92);border-top:1px solid rgba(201,168,76,0.4);color:#c9a84c;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:0.08em;text-align:center;padding:6px 12px;pointer-events:none;"><span data-en>Independent Redesign — Work in Progress · Portfolio demo, not an official site</span><span data-zh>独立重设计 — 进行中 · 作品集演示，非官方网站</span></div>
+
 <nav>
   <div class="nav-left">
     <a href="clocktower.html" class="nav-back"><span>←</span><span data-zh>返回血染钟楼</span><span data-en>Back</span></a>
     <div class="nav-divider"></div>
-    <div class="nav-title"><span>Elsa's</span> world</div>
+    <div></div>
   </div>
   <div class="lang-toggle" id="langToggle">
     <div class="lang-btn active" id="btnZh">中文</div>
@@ -138,6 +141,10 @@
         <div class="faction-label demon" style="margin-top:16px;" data-zh>😈 恶魔</div>
         <div class="faction-label demon" data-en>😈 Demon</div>
         <div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>小恶魔</span><span class="role-name" data-en>Imp</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">背景故事</strong><br>「我们必须让自己的头脑保持敏锐，刀刃保持锋利。邪恶在我们之中穿行，想要不择手段地摧毁我们的善良。那些愚蠢之辈，把我们美丽的小镇给毁了。不要相信任何人。但如果你一定要相信某人，请相信我。」<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚＊，你要选择一名玩家：他死亡。如果你以这种方式自杀，一名爪牙会变成小恶魔。<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色简介</strong><br>小恶魔会在夜晚杀戮，且能创造自己的分身……以可怕的代价。除首个夜晚以外的每个夜晚，小恶魔会选择一名玩家进行杀戮。因为夜间大多数角色都在恶魔之后行动，被恶魔杀死的玩家可能在当晚无法使用他的能力。小恶魔作为恶魔，能够得知哪些玩家是他的爪牙，也能得知三个不在场的善良角色，他能较为安全地伪装成这些角色。如果小恶魔死亡，游戏结束且善良阵营获胜。然而，如果小恶魔选择在夜晚杀死自己，他会死亡并且会有一名存活的爪牙变成小恶魔。新的小恶魔在当晚无法进行行动，但现在那名爪牙在各种意义上都会成为恶魔——他会在此后的每个夜晚杀戮，且会在死亡时让邪恶阵营落败。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Information</strong><br>"We must keep our wits sharp and our sword sharper. Evil walks among us, and will stop at nothing to destroy us good, simple folk, bringing our fine town to ruin. Trust no-one. But, if you must trust someone, trust me."<br><br><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Summary</strong><br>"Each night*, choose a player: they die. If you kill yourself this way, a Minion becomes the Imp."<br>The Imp kills a player each night, and can make copies of itself... for a terrible price.<br>· On each night except the first, the Imp chooses a player to kill. Because most characters act after the Demon, that player will probably not get to use their ability tonight.<br>· The Imp, because they're a Demon, knows which players are their Minions, and knows three not-in-play good characters that they can safely bluff as.<br>· If the Imp dies, the game ends and good wins. However, if the Imp kills themself at night, they die and an alive Minion becomes an Imp. This new Imp does not act that same night, but is now the Imp in every other way—they kill each night, and lose if they die.</span></p></div></div>
+      </div>
+      <div class="faction-block"><div class="faction-label neutral"><span data-zh>🧳 旅行者</span><span data-en>🧳 Traveler</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>乞丐</span><span class="role-name" data-en>乞丐</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你只能使用投票标记投票。死亡的玩家可以将他的投票标记给你，如果他这么做，你会得知他的阵营。你不会中毒和醉酒。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你只能使用投票标记投票。死亡的玩家可以将他的投票标记给你，如果他这么做，你会得知他的阵营。你不会中毒和醉酒。</span></p></div></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>替罪羊</span><span class="role-name" data-en>替罪羊</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你的阵营的一名玩家被处决，你可能会代替他被处决。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你的阵营的一名玩家被处决，你可能会代替他被处决。</span></p></div></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>枪手</span><span class="role-name" data-en>枪手</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个白天，当首次投票被统计后，你可以选择一名刚投过票的玩家：他死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个白天，当首次投票被统计后，你可以选择一名刚投过票的玩家：他死亡。</span></p></div></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>窃贼</span><span class="role-name" data-en>窃贼</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择除你以外的一名玩家：明天白天他的投票会被算作负数。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择除你以外的一名玩家：明天白天他的投票会被算作负数。</span></p></div></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>官员</span><span class="role-name" data-en>官员</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你要选择除你以外的一名玩家：明天白天，他的投票算作三票。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你要选择除你以外的一名玩家：明天白天，他的投票算作三票。</span></p></div></div>
+      </div>
+  </div>
 </section>
 
 <div class="cta-bar">
@@ -154,8 +161,7 @@
 </div>
 
 <div class="page-footer">
-  <div class="footer-logo"><span>Elsa's</span> world</div>
-  <span>© 2025 Elsa's world Board Game Studio</span>
+  <span>© 2025 Elsa's world Board Game Club</span>
 </div>
 
 <script>
