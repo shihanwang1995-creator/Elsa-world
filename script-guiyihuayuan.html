@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诡异花园 · 诡异花园 · Elsa's world</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+  :root { --black:#0a0a0a; --white:#f5f0e8; --gold:#c9a84c; --gold-light:#e8d08a; --gray:#1e1e1e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:var(--white); font-family:'Noto Sans SC','Inter',sans-serif; }
+  body.lang-en [data-zh] { display:none !important; }
+  body.lang-zh [data-en] { display:none !important; }
+  .lang-toggle { display:flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.25); border-radius:2px; overflow:hidden; cursor:pointer; user-select:none; }
+  .lang-btn { padding:6px 14px; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; color:rgba(245,240,232,0.45); transition:all 0.25s; }
+  .lang-btn.active { background:var(--gold); color:var(--black); }
+  .lang-divider { width:1px; height:20px; background:rgba(201,168,76,0.25); }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 60px; background:rgba(10,10,10,0.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(201,168,76,0.15); }
+  .nav-left { display:flex; align-items:center; gap:20px; }
+  .nav-back { display:flex; align-items:center; gap:8px; color:rgba(245,240,232,0.5); text-decoration:none; font-size:0.8rem; letter-spacing:0.08em; transition:color 0.3s; }
+  .nav-back:hover { color:var(--gold); }
+  .nav-divider { width:1px; height:18px; background:rgba(255,255,255,0.1); }
+  .nav-title { font-family:'Noto Serif SC',serif; font-size:1rem; font-weight:900; letter-spacing:0.08em; }
+  .nav-title span { color:var(--gold); font-style:italic; }
+  #hero { min-height:46vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--black); padding-top:80px; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(15,8,2,0.9) 0%, transparent 70%); }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px); background-size:60px 60px; }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:0 20px; }
+  .hero-badge { display:inline-block; border:1px solid rgba(201,168,76,0.5); color:var(--gold); font-size:0.68rem; letter-spacing:0.35em; padding:6px 22px; margin-bottom:28px; }
+  .hero-title { font-weight:900; line-height:1.05; margin-bottom:8px; }
+  .hero-title.zh { font-family:'Noto Serif SC',serif; font-size:clamp(2rem,5vw,3.5rem); }
+  .hero-title.en { font-family:'Playfair Display',serif; font-size:clamp(1.2rem,2.5vw,1.8rem); font-style:italic; color:rgba(245,240,232,0.6); }
+  .hero-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+  .hero-tag { border:1px solid rgba(201,168,76,0.3); color:var(--gold); font-size:0.72rem; padding:5px 14px; letter-spacing:0.1em; }
+  .page-section { padding:70px 60px; }
+  .page-section.dark { background:#0d0d0d; }
+  .section-label { font-size:0.68rem; letter-spacing:0.42em; color:var(--gold); text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:14px; }
+  .section-label::before { content:''; display:block; width:38px; height:1px; background:var(--gold); flex-shrink:0; }
+  .section-title { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:900; line-height:1.2; margin-bottom:16px; }
+  .section-title.zh { font-family:'Noto Serif SC',serif; }
+  .section-title.en { font-family:'Playfair Display',serif; }
+  .section-desc { color:rgba(245,240,232,0.5); font-size:0.88rem; line-height:1.9; max-width:600px; }
+  .role-grid { display:block; margin-top:28px; }
+  .faction-block { display:flex; flex-direction:column; gap:2px; margin-bottom:32px; }
+  
+  .faction-block
+  .faction-block { display:flex; flex-direction:column; gap:8px; }
+  .faction-label { font-size:0.7rem; letter-spacing:0.18em; font-weight:700; padding:6px 14px; text-transform:uppercase; margin-bottom:0; }
+  .faction-label.good { background:rgba(76,175,125,0.12); color:#4caf7d; border-left:3px solid #4caf7d; }
+  .faction-label.neutral { background:rgba(74,140,186,0.12); color:#4a8cba; border-left:3px solid #4a8cba; }
+  .faction-label.evil { background:rgba(201,76,76,0.12); color:#c94c4c; border-left:3px solid #c94c4c; }
+  .faction-label.demon { background:rgba(160,30,30,0.18); color:#e05050; border-left:3px solid #e05050; }
+  .role-card { border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); cursor:pointer; overflow:hidden; transition:background 0.25s; width:100%; }
+  .role-card:hover { background:rgba(201,168,76,0.04); }
+  .role-card-header { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+  .role-name { font-family:'Noto Serif SC',serif; font-size:0.88rem; font-weight:700; }
+  .role-toggle { font-size:1rem; color:var(--gold); flex-shrink:0; }
+  .role-card-body { max-height:0; overflow:hidden; transition:max-height 0.6s ease; }
+  .role-card.open .role-card-body { max-height:3000px; }
+  .role-card-body p { padding:0 14px 14px; font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.85; }
+  .cta-bar { background:linear-gradient(135deg,#0c0800,#160f00); border-top:1px solid rgba(201,168,76,0.12); padding:60px; text-align:center; }
+  .cta-bar h2 { font-family:'Noto Serif SC',serif; font-size:1.6rem; font-weight:900; margin-bottom:12px; }
+  .cta-bar h2.en { font-family:'Playfair Display',serif; font-style:italic; }
+  .cta-bar p { color:rgba(245,240,232,0.5); font-size:0.9rem; margin-bottom:30px; line-height:1.8; }
+  .btn-primary { background:var(--gold); color:var(--black); padding:14px 44px; font-size:0.92rem; font-weight:700; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:var(--white); padding:14px 44px; font-size:0.92rem; letter-spacing:0.12em; text-decoration:none; display:inline-block; transition:all 0.3s; border:1px solid rgba(245,240,232,0.25); clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); margin:0 8px; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+  .page-footer { background:#050505; padding:24px 60px; border-top:1px solid rgba(201,168,76,0.08); display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:rgba(245,240,232,0.22); }
+  .footer-logo { font-family:'Noto Serif SC',serif; font-weight:900; }
+  .footer-logo span { color:var(--gold); font-style:italic; }
+  @media(max-width:860px) { nav { padding:14px 22px; } .page-section { padding:60px 22px; } .role-grid { grid-template-columns:1fr; } .cta-bar { padding:50px 22px; } .page-footer { flex-direction:column; gap:10px; text-align:center; } }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="lang-zh">
+<div id="wip-banner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(10,10,10,0.92);border-top:1px solid rgba(201,168,76,0.4);color:#c9a84c;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:0.08em;text-align:center;padding:6px 12px;pointer-events:none;"><span data-en>Independent Redesign — Work in Progress · Portfolio demo, not an official site</span><span data-zh>独立重设计 — 进行中 · 作品集演示，非官方网站</span></div>
+
+<nav>
+  <div class="nav-left">
+    <a href="clocktower.html" class="nav-back"><span>←</span><span data-zh>返回血染钟楼</span><span data-en>Back</span></a>
+    <div class="nav-divider"></div>
+    <div></div>
+  </div>
+  <div class="lang-toggle" id="langToggle">
+    <div class="lang-btn active" id="btnZh">中文</div>
+    <div class="lang-divider"></div>
+    <div class="lang-btn" id="btnEn">EN</div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-zh>血染钟楼 · 鸦木布拉夫模式</div>
+    <div class="hero-badge" data-en>Blood on the Clocktower · Script</div>
+    <h1 class="hero-title zh" data-zh>诡异花园</h1>
+    <h1 class="hero-title en" data-en>诡异花园</h1>
+    <div class="hero-tags">
+      <span class="hero-tag" data-zh>👥 5–15人</span>
+      <span class="hero-tag" data-en>👥 5–15 Players</span>
+      <span class="hero-tag" data-zh>✍️ 作者：葵葵sama</span>
+      <span class="hero-tag" data-en>✍️ By 葵葵sama</span>
+    </div>
+  </div>
+</section>
+
+<section class="page-section dark">
+  <div class="section-label" data-zh>ROLES · 角色介绍</div>
+  <div class="section-label" data-en>ROLES</div>
+  <h2 class="section-title zh" data-zh>角色列表</h2>
+  <h2 class="section-title en" data-en>Role List</h2>
+  <p class="section-desc" data-zh>点击角色卡片查看详细技能说明。</p>
+  <p class="section-desc" data-en>Click a role card to view its skill description.</p>
+  <div class="role-grid" id="roleGrid">
+    <div class="faction-block"><div class="faction-label good"><span data-zh>☀️ 镇民</span><span data-en>☀️ Townsfolk</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>雏菊</span><span class="role-name" data-en>雏菊</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你的首个夜晚，选择三名其他玩家，你得知六个身份，他们的身份就在其中。生长：你获得，你得知哪些身份是正确的。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你的首个夜晚，选择三名其他玩家，你得知六个身份，他们的身份就在其中。生长：你获得，你得知哪些身份是正确的。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>梅花</span><span class="role-name" data-en>梅花</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你的首个夜晚，你得知一个不在场的外来者。当你在夜晚死亡时，一名在场的外来者无视诅咒疯狂生长。生长：你获得，当你在夜晚死亡时，在场的外来者无视诅咒疯狂生长。[+1/-1外来者]</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你的首个夜晚，你得知一个不在场的外来者。当你在夜晚死亡时，一名在场的外来者无视诅咒疯狂生长。生长：你获得，当你在夜晚死亡时，在场的外来者无视诅咒疯狂生长。[+1/-1外来者]</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>水仙</span><span class="role-name" data-en>水仙</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>游戏开始时，你选择顺时针或者逆时针，从一名玩家（你不得知）开始依次选择。每个夜晚，你得知你选择过的玩家中有几名玩家为邪恶阵营（有一名玩家始终被你视为邪恶阵营）。当你在夜晚死亡时，你得知一条关于起点的谜语。生长：你获得，你得知起点是谁。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>游戏开始时，你选择顺时针或者逆时针，从一名玩家（你不得知）开始依次选择。每个夜晚，你得知你选择过的玩家中有几名玩家为邪恶阵营（有一名玩家始终被你视为邪恶阵营）。当你在夜晚死亡时，你得知一条关于起点的谜语。生长：你获得，你得知起点是谁。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>水草</span><span class="role-name" data-en>水草</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，选择一种身份类型，你得知一条关于在场的该角色类型的谜语。生长：你获得，你得知所有谜语对应的角色身份。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，选择一种身份类型，你得知一条关于在场的该角色类型的谜语。生长：你获得，你得知所有谜语对应的角色身份。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>竹子</span><span class="role-name" data-en>竹子</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，你得知一个不在场的外来者或者邪恶阵营身份。生长：你获得，当你在夜晚首次将要死亡时，你不会死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，你得知一个不在场的外来者或者邪恶阵营身份。生长：你获得，当你在夜晚首次将要死亡时，你不会死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>睡莲</span><span class="role-name" data-en>睡莲</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名其他玩家，你得知当晚你和该玩家被多少人选择过。生长：你获得，你得知谁选择了该玩家。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名其他玩家，你得知当晚你和该玩家被多少人选择过。生长：你获得，你得知谁选择了该玩家。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>狗尾草</span><span class="role-name" data-en>狗尾草</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择三名玩家，你得知他们之中身份类型最多的数量（有一名玩家始终被你视为恶魔或爪牙）。生长：你获得，你的干扰项消失。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择三名玩家，你得知他们之中身份类型最多的数量（有一名玩家始终被你视为恶魔或爪牙）。生长：你获得，你的干扰项消失。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>蓬莱蕉</span><span class="role-name" data-en>蓬莱蕉</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名其他玩家。如果该玩家为爪牙，他醉酒直到下个黄昏。生长：你获得，你得知你选择过的玩家中是否有爪牙。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名其他玩家。如果该玩家为爪牙，他醉酒直到下个黄昏。生长：你获得，你得知你选择过的玩家中是否有爪牙。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>堇菜</span><span class="role-name" data-en>堇菜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名存活的其他玩家，当晚你获得该玩家的技能，该玩家醉酒。如果你选择的玩家为邪恶阵营，你中毒直到下个黄昏。生长：你获得，不会有玩家因你的技能而醉酒。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名存活的其他玩家，当晚你获得该玩家的技能，该玩家醉酒。如果你选择的玩家为邪恶阵营，你中毒直到下个黄昏。生长：你获得，不会有玩家因你的技能而醉酒。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>树蕨</span><span class="role-name" data-en>树蕨</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，你得知当晚有几名玩家的技能没有正常发动。生长：你获得，你得知一名技能没有正常发动的玩家或都正常发动了。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，你得知当晚有几名玩家的技能没有正常发动。生长：你获得，你得知一名技能没有正常发动的玩家或都正常发动了。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>常青树</span><span class="role-name" data-en>常青树</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名其他玩家，当晚该玩家不会受到恶魔技能效果的影响。如果你选择的玩家为邪恶阵营，当晚该玩家的技能目标可能会变换。你不会陷入异常状态（中毒、醉酒）。你不会生长。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名其他玩家，当晚该玩家不会受到恶魔技能效果的影响。如果你选择的玩家为邪恶阵营，当晚该玩家的技能目标可能会变换。你不会陷入异常状态（中毒、醉酒）。你不会生长。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>三叶草</span><span class="role-name" data-en>三叶草</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，私信说书人并猜测当晚的死亡。如果你猜对了，白天你可以私信说书人选择一种效果：1.下个夜晚，所有善良玩家解除并免受醉酒和中毒的效果并且获得的信息必定正确。2.下个夜晚，你不会受到邪恶阵营技能效果的影响。生长：你获得，整局游戏限一次，无视条件选择一次效果。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，私信说书人并猜测当晚的死亡。如果你猜对了，白天你可以私信说书人选择一种效果：1.下个夜晚，所有善良玩家解除并免受醉酒和中毒的效果并且获得的信息必定正确。2.下个夜晚，你不会受到邪恶阵营技能效果的影响。生长：你获得，整局游戏限一次，无视条件选择一次效果。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>银杏</span><span class="role-name" data-en>银杏</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个白天，私信说书人选择三名其他玩家，你得知他们之中是否有人处于异常状态（中毒、醉酒、诅咒）。生长：你获得，你得知谁进入了异常状态。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个白天，私信说书人选择三名其他玩家，你得知他们之中是否有人处于异常状态（中毒、醉酒、诅咒）。生长：你获得，你得知谁进入了异常状态。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>牵牛花</span><span class="role-name" data-en>牵牛花</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个白天，说书人会公开一条绕口令，你可以将它念好，如果你这么做了你得到一条正确的信息，否则你得到一条错误的信息。生长：你获得，如果你这么做了，你额外获得一条说书人的建议。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个白天，说书人会公开一条绕口令，你可以将它念好，如果你这么做了你得到一条正确的信息，否则你得到一条错误的信息。生长：你获得，如果你这么做了，你额外获得一条说书人的建议。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>树翁</span><span class="role-name" data-en>树翁</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个白天，你可以公开声称自己是树翁并选择一名其他玩家，你可以私下询问该玩家一个是否问题。如果他如实回答，当晚你得知一条正确的信息，你不会受到恶魔技能效果的影响。如果他没有如实回答，你醉酒直到下个黎明。你不会生长。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个白天，你可以公开声称自己是树翁并选择一名其他玩家，你可以私下询问该玩家一个是否问题。如果他如实回答，当晚你得知一条正确的信息，你不会受到恶魔技能效果的影响。如果他没有如实回答，你醉酒直到下个黎明。你不会生长。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>🌫️ 外来者</span><span data-en>🌫️ Outsider</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>珊瑚</span><span class="role-name" data-en>珊瑚</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你以为你是一个不在场的善良阵营身份，但其实你不是。生长：你的技能改为，你获得你认为的不在场善良阵营身份技能并得知自己是一个珊瑚。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你以为你是一个不在场的善良阵营身份，但其实你不是。生长：你的技能改为，你获得你认为的不在场善良阵营身份技能并得知自己是一个珊瑚。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>仙人掌</span><span class="role-name" data-en>仙人掌</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择两名存活的其他玩家，一名玩家的技能目标之一改为你，一名玩家醉酒直到下个黄昏。邪恶阵营不会受到你的技能效果影响。生长：你的技能改为，整局游戏限一次，当晚所有邪恶阵营醉酒直到下个黄昏。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择两名存活的其他玩家，一名玩家的技能目标之一改为你，一名玩家醉酒直到下个黄昏。邪恶阵营不会受到你的技能效果影响。生长：你的技能改为，整局游戏限一次，当晚所有邪恶阵营醉酒直到下个黄昏。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>落叶</span><span class="role-name" data-en>落叶</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你死亡时，场上的存活玩家大于四，当晚恶魔可以行动两次。生长：你的技能改为，整局游戏限一次，当晚所有邪恶阵营的技能目标之一改为你，即使你已死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你死亡时，场上的存活玩家大于四，当晚恶魔可以行动两次。生长：你的技能改为，整局游戏限一次，当晚所有邪恶阵营的技能目标之一改为你，即使你已死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>椰树</span><span class="role-name" data-en>椰树</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>如果你死亡时，场上的存活玩家大于四，当晚爪牙可以行动两次。你可能被视为邪恶阵营。生长：你的技能改为，每个夜晚*，选择一名其他玩家，如果该玩家为爪牙，他死亡且你失去技能。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>如果你死亡时，场上的存活玩家大于四，当晚爪牙可以行动两次。你可能被视为邪恶阵营。生长：你的技能改为，每个夜晚*，选择一名其他玩家，如果该玩家为爪牙，他死亡且你失去技能。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>🩸 爪牙</span><span data-en>🩸 Minion</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>食人花</span><span class="role-name" data-en>食人花</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，你可以选择一名其他玩家，他死亡。如果你这么做了，下个夜晚你不会被唤醒。生长：你的技能改为，每个夜晚*，你可以选择两名其他玩家，他们死亡。如果你这么做了，下个夜晚你不会被唤醒。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，你可以选择一名其他玩家，他死亡。如果你这么做了，下个夜晚你不会被唤醒。生长：你的技能改为，每个夜晚*，你可以选择两名其他玩家，他们死亡。如果你这么做了，下个夜晚你不会被唤醒。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>寄生植株</span><span class="role-name" data-en>寄生植株</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>你的首个夜晚，选择一名其他玩家，寄生于他。你代替该玩家发动技能并得知结果，你可以选择是否修改结果并让他得知。生长：你获得，每个夜晚*，你可以选择杀死宿主。当你死亡时，宿主跟你一起死亡。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>你的首个夜晚，选择一名其他玩家，寄生于他。你代替该玩家发动技能并得知结果，你可以选择是否修改结果并让他得知。生长：你获得，每个夜晚*，你可以选择杀死宿主。当你死亡时，宿主跟你一起死亡。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>捕蝇草</span><span class="role-name" data-en>捕蝇草</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名其他玩家，你得知该玩家的选择和结果。生长：你获得，整局游戏限一次，当场上的存活玩家大于四时，夜晚你可以选择一名你之前选择过的玩家，他加入邪恶阵营并得知你的存在。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名其他玩家，你得知该玩家的选择和结果。生长：你获得，整局游戏限一次，当场上的存活玩家大于四时，夜晚你可以选择一名你之前选择过的玩家，他加入邪恶阵营并得知你的存在。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>玫瑰</span><span class="role-name" data-en>玫瑰</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚，选择一名其他玩家，该玩家中毒直到下个黄昏。生长：你获得，当晚第一个将技能目标之一选为你的善良玩家中毒直到下个黄昏。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚，选择一名其他玩家，该玩家中毒直到下个黄昏。生长：你获得，当晚第一个将技能目标之一选为你的善良玩家中毒直到下个黄昏。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label evil"><span data-zh>😈 恶魔</span><span data-en>😈 Demon</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>烈阳炽葵</span><span class="role-name" data-en>烈阳炽葵</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名玩家，将他杀害。你可能被视为善良阵营。生长：你获得，整局游戏限一次，夜晚，你可以选择杀害所有爪牙并行动两次。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名玩家，将他杀害。你可能被视为善良阵营。生长：你获得，整局游戏限一次，夜晚，你可以选择杀害所有爪牙并行动两次。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>荆棘</span><span class="role-name" data-en>荆棘</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名玩家，将他杀害。当晚你得知第一个将你作为技能目标的玩家，下一晚你可以将他额外杀害。生长：你获得，整局游戏限一次，当场上的存活玩家大于四时，你可以选择杀死自己并选择一名之前你得知过的玩家，该玩家成为新的邪恶荆棘。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名玩家，将他杀害。当晚你得知第一个将你作为技能目标的玩家，下一晚你可以将他额外杀害。生长：你获得，整局游戏限一次，当场上的存活玩家大于四时，你可以选择杀死自己并选择一名之前你得知过的玩家，该玩家成为新的邪恶荆棘。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>枯木</span><span class="role-name" data-en>枯木</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择一名玩家，将他杀害。被你杀死的爪牙保留他的能力，如果你这么做了此后所有善良阵营受到诅咒不会生长并失去生长的效果。你不会生长。[-1外来者]</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择一名玩家，将他杀害。被你杀死的爪牙保留他的能力，如果你这么做了此后所有善良阵营受到诅咒不会生长并失去生长的效果。你不会生长。[-1外来者]</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>树妖</span><span class="role-name" data-en>树妖</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个夜晚*，选择两名玩家，一名玩家被杀害，一名玩家被诅咒。受到诅咒的玩家不会生长并失去生长的效果，当除你以外所有存活的玩家被诅咒时，你的阵营获胜。你不会生长。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个夜晚*，选择两名玩家，一名玩家被杀害，一名玩家被诅咒。受到诅咒的玩家不会生长并失去生长的效果，当除你以外所有存活的玩家被诅咒时，你的阵营获胜。你不会生长。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>🧳 旅行者</span><span data-en>🧳 Traveler</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>墓园之花</span><span class="role-name" data-en>墓园之花</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>整局游戏限一次：每个白天可以公开选择一名已经死亡的玩家，当晚你可以使用该玩家的能力。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>整局游戏限一次：每个白天可以公开选择一名已经死亡的玩家，当晚你可以使用该玩家的能力。</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>顶上之果</span><span class="role-name" data-en>顶上之果</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>每个白天你可以私信说书人四名玩家及其对应的角色，如果全部正确则当晚一名与你阵营相同的玩家无视诅咒疯狂生长，且你醉酒。</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>每个白天你可以私信说书人四名玩家及其对应的角色，如果全部正确则当晚一名与你阵营相同的玩家无视诅咒疯狂生长，且你醉酒。</span></p></div></div></div>
+<div class="faction-block"><div class="faction-label neutral"><span data-zh>⭐ 传奇角色</span><span data-en>⭐ Fabled</span></div><div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第一夜</span><span class="role-name" data-en>第一夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第一夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第一夜</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第二夜</span><span class="role-name" data-en>第二夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第二夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第二夜</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第三夜</span><span class="role-name" data-en>第三夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第三夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第三夜</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第四夜</span><span class="role-name" data-en>第四夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第四夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第四夜</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第五夜</span><span class="role-name" data-en>第五夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第五夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第五夜</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第六夜</span><span class="role-name" data-en>第六夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第六夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第六夜</span></p></div></div>
+<div class="role-card" onclick="toggleRole(this)"><div class="role-card-header"><span class="role-name" data-zh>第七夜</span><span class="role-name" data-en>第七夜</span><span class="role-toggle">＋</span></div><div class="role-card-body"><p><span data-zh><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">角色能力</strong><br>第七夜</span><span data-en><strong style="color:var(--gold);font-size:0.72rem;letter-spacing:0.1em;">Ability</strong><br>第七夜</span></p></div></div></div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2 class="zh" data-zh>准备好了吗？</h2>
+  <h2 class="en" data-en>Ready to play?</h2>
+  <p data-zh>立即预约，说书人带你深入这个剧本的世界。</p>
+  <p data-en>Book now — the Storyteller will guide you through every twist.</p>
+  <div>
+    <a href="index.html#booking" class="btn-primary" data-zh>立即预约</a>
+    <a href="index.html#booking" class="btn-primary" data-en>Book Now</a>
+    <a href="clocktower.html" class="btn-outline" data-zh>返回血染钟楼</a>
+    <a href="clocktower.html" class="btn-outline" data-en>Back to Clocktower</a>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>© 2025 Elsa's world Board Game Club</span>
+</div>
+
+<script>
+  const body = document.body;
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  function setLang(lang) {
+    body.className = 'lang-' + lang;
+    btnZh.classList.toggle('active', lang === 'zh');
+    btnEn.classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('wtwLang', lang); } catch(e) {}
+  }
+  document.getElementById('langToggle').addEventListener('click', function() {
+    setLang(body.classList.contains('lang-zh') ? 'en' : 'zh');
+  });
+  try { const s = localStorage.getItem('wtwLang'); if (s) setLang(s); } catch(e) {}
+
+  function toggleRole(el) {
+    const body = el.querySelector('.role-card-body');
+    const toggle = el.querySelector('.role-toggle');
+    const isOpen = el.classList.contains('open');
+    if (isOpen) {
+      body.style.maxHeight = '0';
+      el.classList.remove('open');
+      if (toggle) toggle.textContent = '＋';
+    } else {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      el.classList.add('open');
+      if (toggle) toggle.textContent = '－';
+    }
+  }
+</script>
+</body>
+</html>
